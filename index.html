@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="app-versao" content="v36">
+<meta name="app-versao" content="v37">
 <meta name="theme-color" content="#00833E">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest-embalagem.json">
@@ -1842,6 +1842,31 @@ th[aria-sort=descending] .hx-sort::after{content:'↓';opacity:1;color:#4ade80}
 #scr-bip .btn-fin.v32-pend{box-shadow:inset 0 0 0 2px rgba(251,191,36,.75)}
 .offl{cursor:pointer}
 @media (max-width:560px){.v32-fl{flex-direction:column;align-items:stretch}.v32-fl-a{justify-content:stretch}.v32-bt{flex:1}}
+/* v37: lote do dia (gerado pelo sistema) — assistente, caixa nova e cabeçalho da caixa atual */
+.v37-lote-dia{background:var(--acd);border:1px solid rgba(22,163,74,.45);border-radius:12px;padding:16px 14px 14px;margin:2px 0 14px;text-align:center}
+.v37-ld-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand2);margin-bottom:10px}
+.v37-ld-v{display:flex;justify-content:center;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.v37-seg{display:inline-flex;flex-direction:column;align-items:center;min-width:0}
+.v37-seg b{font-family:var(--mo);font-size:34px;font-weight:700;line-height:1.05;color:#fff;letter-spacing:.04em;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:4px 9px}
+.v37-seg i{font-style:normal;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--tm);margin-top:5px}
+.v37-seg-mes b{color:#4ade80;border-color:rgba(74,222,128,.45)}
+.v37-ld-d{font-size:13px;font-weight:600;color:var(--tx);margin-top:12px}
+.v37-ld-n{font-size:11px;color:var(--tm);margin-top:6px;line-height:1.45}
+@media (max-width:420px){ .v37-seg b{font-size:26px;padding:3px 7px} }
+.v37-lote-chip{margin-left:auto;margin-right:8px;font-family:var(--mo);font-size:12px;font-weight:700;letter-spacing:.05em;color:#4ade80;background:rgba(22,163,74,.12);border:1px solid rgba(74,222,128,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.v37-lote-chip[hidden]{display:none}
+#scr-bip .tbl-hd{display:flex;align-items:center}
+#scr-bip .tbl-hd .bdg{margin-left:0}
+.v37-cx-nova{padding:22px 16px 20px !important}
+.v37-cn-k{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--tm);margin-bottom:10px}
+.v37-cn-lote{display:flex;justify-content:center;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.v37-cn-l{font-family:var(--f-d);font-size:30px;line-height:1.2;color:#4ade80;letter-spacing:.04em;margin-right:4px;align-self:center;padding-bottom:16px}
+.v37-cx-nova .v37-seg b{font-size:30px}
+.v37-cn-s{font-size:12px;color:var(--tm);margin-top:10px}
+.v37-cn-b{font-size:11px;color:var(--td);margin-top:4px}
+.v37-pisca{animation:v37pisca 1.6s ease-out 1}
+@keyframes v37pisca{0%{background:rgba(74,222,128,.28);box-shadow:inset 0 0 0 2px rgba(74,222,128,.7)}100%{background:transparent;box-shadow:inset 0 0 0 0 rgba(74,222,128,0)}}
+@media (prefers-reduced-motion:reduce){ .v37-pisca{animation:none} }
 /* v36: Faturamento › Relatório (com valores) e Preços — mesmo visual do Relatórios do Admin */
 .rv-root,#fpane-precos{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .rv-filtro .rv-datas .rp-in{width:156px}
@@ -2305,7 +2330,7 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
         <div class="st"><div class="sv" id="stTt" style="color:var(--ac)">0</div><div class="sl">Total</div></div>
       </div>
       <div class="tbl-card">
-        <div class="tbl-hd"><span class="tbl-ttl" id="tblTtl">Caixa atual</span><span class="bdg" id="tblBdg">0</span></div>
+        <div class="tbl-hd"><span class="tbl-ttl" id="tblTtl">Caixa atual</span><span class="v37-lote-chip" id="v37LoteChip" hidden></span><span class="bdg" id="tblBdg">0</span></div>
         <div id="tblCont"><div class="empty"><div class="empty-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v2.5H9z" fill="currentColor" stroke="none"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5"/></svg></div><div style="font-weight:600;margin-bottom:3px">Aguardando scan</div><div style="font-size:11px">Selecione operador e baia para iniciar</div></div></div>
       </div>
       <div class="cx-list" id="cxList"></div>
@@ -3183,8 +3208,8 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
 
       <div id="popStepLote" style="display:none">
         <div id="avisoConcorrenciaPop" style="display:none;background:var(--ywd);border:1px solid rgba(251,191,36,.35);color:var(--yw);border-radius:8px;padding:10px 12px;font-size:11px;margin-bottom:12px;line-height:1.5"></div>
-        <div class="md-row"><label class="lbl req">Lote de Fabricação <span style="font-weight:400;opacity:.7;text-transform:none;letter-spacing:0">(10 caracteres: letras e números)</span></label><input autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="inp" type="text" inputmode="text" style="text-transform:uppercase" id="inpLotePop" placeholder="Ex: AB12345678" oninput="loteFiltrarEntrada(this)" onkeydown="if(event.key==='Enter')confirmarOperBaia()"><div id="lotePopErr" style="color:var(--rd);font-size:11px;display:none;margin-top:4px">Informe o lote — é ele que vai na etiqueta do cliente.</div></div>
-        <button class="btn-ok green" onclick="confirmarOperBaia()" style="width:100%;padding:16px;font-size:16px;margin-top:6px">Confirmar e iniciar</button>
+        <div class="v37-lote-dia" role="status" aria-live="polite"><div class="v37-ld-k">Lote do dia</div><div class="v37-ld-v" id="v37LoteDia">—</div><div class="v37-ld-d" id="v37LoteDiaData"></div><div class="v37-ld-n">Gerado pelo sistema — não precisa digitar. É ele que vai na etiqueta do cliente.</div></div>
+        <button class="btn-ok green" id="v37BtnIniciar" onclick="confirmarOperBaia()" style="width:100%;padding:16px;font-size:16px;margin-top:6px">Confirmar e iniciar</button>
         <button class="btn-gh" style="margin-top:10px" onclick="voltarStepPop(4)">← Voltar</button>
       </div>
     </div>
@@ -4730,7 +4755,9 @@ function renderTabela(codNw){
   var n=cxFech.length;
   document.getElementById('tblTtl').textContent=n>0?'Caixa '+((typeof v33ProximoNumero==='function')?v33ProximoNumero():(n+1))+' (atual)':'Caixa atual';   // v33
   document.getElementById('tblBdg').textContent=itens.length;
-  if(!itens.length){c.innerHTML='<div class="empty"><div class="empty-ico">📋</div><div style="font-weight:600;margin-bottom:3px">Caixa vazia</div><div style="font-size:11px">Bipe produtos para esta caixa</div></div>';return;}
+  v37AtualizarLoteBip();   // v37
+  if(!itens.length){c.innerHTML=v37HtmlCaixaNova();return;}   // v37: caixa nova mostra o lote do dia
+  v37MarcarItens(itens.length);
   c.innerHTML='<table><thead><tr><th>Código</th><th>Produto</th><th>Caixa</th><th>Total</th><th></th></tr></thead><tbody>'+
     itens.map(function(e){var cod=e[0],it=e[1];return '<tr class="'+(cod===codNw?'nw':'')+'"><td><span class="codcel" title="'+cod+'">'+cod+'</span></td><td style="font-weight:600">'+it.nome+'</td><td><span class="pill">'+it.qty+'</span></td><td style="color:var(--td);font-family:var(--mo)">'+(sess.itens[cod]?sess.itens[cod].qty:0)+'</td><td><button class="btn-rm" onclick="removerItemCxAtual(\''+cod.replace(/'/g,"\\'")+'\')" title="Remover este item da caixa atual">✕</button></td></tr>';}).join('')+
   '</tbody></table>';
@@ -9824,6 +9851,82 @@ async function pcGravarImport(){
     if(PC.imp) pcAnalisarImport();
   }finally{ PC.salvando=false; pcRender(); }
 }
+// ── v37: LOTE DO DIA ─────────────────────────────────────────────────────────────────────────────
+// O operador não digita mais o lote. O lote é o do dia, no padrão "LOTE SABÓ" da folha
+// "Padronização para controle do lote de fabricação": código da Juntas Universal no Sabó (00854)
+// + ano com 2 dígitos + mês em letra (A = janeiro, B = fevereiro … L = dezembro) + dia com 2 dígitos.
+// Ex.: 01/12/2026 → 0085426L01 (10 caracteres, o mesmo tamanho que o QR e a etiqueta já exigem).
+// Vale a data em que a sessão começa (sess.data). Virada do dia → a v32 abre sessão nova com o lote de hoje.
+var V37_FORNECEDOR='00854';
+var V37_MESES='ABCDEFGHIJKL';
+var V37_MES_NOME=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+var V37_SEMANA=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+// Date | 'dd/mm/aaaa' | 'aaaa-mm-dd' → Date (meio-dia, horário local) ou null
+function v37DataDe(v){
+  if(v instanceof Date) return isNaN(v.getTime())?null:new Date(v.getFullYear(),v.getMonth(),v.getDate(),12);
+  var s=String(v==null?'':v).trim(), m, d=null;
+  if((m=/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(s))) d=new Date(+m[3],+m[2]-1,+m[1],12);
+  else if((m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s))) d=new Date(+m[1],+m[2]-1,+m[3],12);
+  if(!d || isNaN(d.getTime())) return null;
+  if(m && (+(m[1].length===4?m[3]:m[1])!==d.getDate())) return null;   // 31/11 não existe
+  return d;
+}
+function v37LoteDoDia(v){
+  var d=v37DataDe(v==null?new Date():v) || v37DataDe(new Date());
+  return V37_FORNECEDOR+String(d.getFullYear()).slice(-2)+V37_MESES.charAt(d.getMonth())+('0'+d.getDate()).slice(-2);
+}
+// o lote que vale para a sessão do tablet: sessão já com peças fica com o lote que já tem; senão, o de hoje
+function v37TemTrabalho(){ return !!((sess&&sess.scans) || (cxFech&&cxFech.length) || Object.keys(cxAtual||{}).length); }
+function v37LoteDaSessao(){
+  if(v37TemTrabalho() && /^[A-Z0-9]{10}$/.test(String(sess.lote||''))) return String(sess.lote);
+  return v37LoteDoDia(new Date());
+}
+// 0085426L01 → partes para mostrar como na folha do Sabó (fornecedor | ano | mês | dia)
+function v37Partes(lote){
+  var m=/^(\d{5})(\d{2})([A-L])(\d{2})$/.exec(String(lote||''));
+  if(!m) return null;
+  return {forn:m[1], ano:m[2], mes:m[3], dia:m[4], mesNome:V37_MES_NOME[V37_MESES.indexOf(m[3])]};
+}
+function v37DataPorExtenso(d){
+  d=v37DataDe(d); if(!d) return '';
+  return V37_SEMANA[d.getDay()]+', '+('0'+d.getDate()).slice(-2)+'/'+('0'+(d.getMonth()+1)).slice(-2)+'/'+d.getFullYear();
+}
+function v37HtmlLote(lote){
+  var p=v37Partes(lote);
+  if(!p) return '<span class="v37-seg"><b>'+escAttr(lote||'—')+'</b></span>';
+  return '<span class="v37-seg"><b>'+p.forn+'</b><i>fornecedor</i></span>'+
+    '<span class="v37-seg"><b>'+p.ano+'</b><i>ano</i></span>'+
+    '<span class="v37-seg v37-seg-mes"><b>'+p.mes+'</b><i>'+escAttr(p.mesNome)+'</i></span>'+
+    '<span class="v37-seg"><b>'+p.dia+'</b><i>dia</i></span>';
+}
+// passo 5 do "Quem está embalando?": só mostra o lote — não tem o que digitar
+function v37MostrarLoteNoAssistente(){
+  var lote=v37LoteDaSessao(), el=document.getElementById('v37LoteDia'), dt=document.getElementById('v37LoteDiaData');
+  if(el){ el.innerHTML=v37HtmlLote(lote); el.setAttribute('aria-label','Lote do dia '+lote); el.dataset.lote=lote; }
+  if(dt) dt.textContent=v37TemTrabalho()?('Lote desta sessão (começou em '+(sess.data||'—')+')'):v37DataPorExtenso(new Date());
+  setTimeout(function(){ var b=document.getElementById('v37BtnIniciar'); if(b) b.focus(); },250);
+}
+// bipagem: etiqueta "LOTE …" no cabeçalho da caixa atual + aviso grande quando a caixa é nova (vazia)
+var V37_ITENS_ANTES=-1;
+function v37AtualizarLoteBip(){
+  var chip=document.getElementById('v37LoteChip');
+  var lote=(sess && sess.ped && /^[A-Z0-9]{10}$/.test(String(sess.lote||'')))?String(sess.lote):'';
+  if(chip){ chip.hidden=!lote; chip.textContent=lote?('LOTE '+lote):''; }
+}
+function v37HtmlCaixaNova(){
+  var lote=(sess && sess.ped && /^[A-Z0-9]{10}$/.test(String(sess.lote||'')))?String(sess.lote):'';
+  var pisca=V37_ITENS_ANTES!==0;   // acabou de fechar uma caixa (ou começou a sessão): chama atenção uma vez
+  V37_ITENS_ANTES=0;
+  if(!lote) return '<div class="empty"><div class="empty-ico">📋</div><div style="font-weight:600;margin-bottom:3px">Caixa vazia</div><div style="font-size:11px">Bipe produtos para esta caixa</div></div>';
+  var n=(typeof v33ProximoNumero==='function')?v33ProximoNumero():(cxFech.length+1);
+  return '<div class="empty v37-cx-nova'+(pisca?' v37-pisca':'')+'" id="v37CaixaNova">'+
+    '<div class="v37-cn-k">Caixa '+n+' — nova</div>'+
+    '<div class="v37-cn-lote" aria-label="Lote '+lote+'"><span class="v37-cn-l">LOTE</span>'+v37HtmlLote(lote)+'</div>'+
+    '<div class="v37-cn-s">Lote do dia · vai na etiqueta do cliente</div>'+
+    '<div class="v37-cn-b">Bipe produtos para esta caixa</div>'+
+  '</div>';
+}
+function v37MarcarItens(n){ V37_ITENS_ANTES=n; }
 // Alterna as abas internas do Admin
 function admTab(t){
   if(admConsulta && t!=='hist' && t!=='rel' && t!=='saldo') t='rel'; // consulta: nada de cadastros nem configurações
@@ -9944,9 +10047,6 @@ function abrirOperBaia(){
   popTipoSel=sess.tipo||'';
   popTiposDisponiveis=null;
   renderPickCards();
-  document.getElementById('inpLotePop').value=sess.lote||'';
-  document.getElementById('inpLotePop').dataset.sujo=''; document.getElementById('inpLotePop').dataset.len=String((sess.lote||'').length);
-  document.getElementById('lotePopErr').style.display='none';
   mostrarStepPop(1);
   document.getElementById('ovOperBaia').classList.remove('hidden');
 }
@@ -9964,7 +10064,7 @@ function mostrarStepPop(n){
   [1,2,3,4,5].forEach(function(i){ document.getElementById('stepDot'+i).classList.toggle('active',i<=n); });
   if(n===3) carregarPedidosParaPop();
   if(n===4) renderTipoCardsPop();
-  if(n===5){ setTimeout(function(){document.getElementById('inpLotePop').focus();},250); }
+  if(n===5) v37MostrarLoteNoAssistente();   // v37: o lote do dia aparece; não tem campo para digitar
 }
 function voltarStepPop(n){ mostrarStepPop(n); }
 function renderPickCards(){
@@ -10107,56 +10207,27 @@ function loteParecerEAN(v){
   for(var i=0;i<v.length-1;i++){ soma+=(+v.charAt(v.length-2-i))*(i%2===0?3:1); }
   return ((10-(soma%10))%10)===(+v.charAt(v.length-1));
 }
-// Lote = exatamente 10 caracteres, letras (A-Z) e números (v25; antes só números). NÃO corta o excesso em silêncio: se cortasse, um EAN bipado (13 dígitos)
-// viraria os 10 primeiros e passaria como lote — o defeito que gravou o EAN na etiqueta do cliente. Em vez
-// disso, qualquer tecla fora do padrão (letra, símbolo, 9º dígito) marca o campo como "sujo"; a
-// confirmação é recusada enquanto estiver sujo. Quem digitou errado limpa apertando Backspace; um leitor
-// de código de barras não aperta Backspace, então o bipe continua bloqueado.
-var MSG_LOTE_FORMATO='⚠ O lote tem exatamente 10 caracteres (letras e números, sem símbolo nem espaço). Se você bipou um código de barras, apague e digite o lote.';
-function loteFiltrarEntrada(el){
-  var cru=el.value, dig=cru.replace(/[^0-9A-Za-z]/g,''), antes=+(el.dataset.len||0);
-  var errLote=document.getElementById('lotePopErr');
-  if(dig.length!==cru.length || dig.length>10){
-    el.dataset.sujo='1'; errLote.textContent=MSG_LOTE_FORMATO; errLote.style.display='block';
-  }else if(dig.length<antes || dig.length===0){
-    el.dataset.sujo=''; errLote.style.display='none';
-  }
-  el.value=dig.slice(0,10); el.dataset.len=String(el.value.length);
-}
+// v37: o lote não é mais digitado (ver v37LoteDoDia) — saíram o filtro do campo e a mensagem de formato.
 function confirmarOperBaia(){
-  var inpLote=document.getElementById('inpLotePop');
-  var errLote=document.getElementById('lotePopErr');
-  var lote=inpLote.value.trim().toUpperCase();
-  if(!lote){
-    // campo vazio mas já marcado como "sujo" = bipou algo que foi todo descartado (ex.: só letras): mostra a regra
-    // e zera a marca — senão a próxima tentativa, digitada certa, seria recusada por causa do bipe anterior.
-    var tinhaLixo=inpLote.dataset.sujo==='1';
-    errLote.textContent=tinhaLixo?MSG_LOTE_FORMATO:'Informe o lote — são 10 caracteres (letras e números), é ele que vai na etiqueta do cliente.';
-    errLote.style.display='block'; inpLote.dataset.sujo=''; inpLote.dataset.len='0'; inpLote.focus(); return;
-  }
-  if(inpLote.dataset.sujo==='1' || !/^[0-9A-Z]{10}$/.test(lote)){
-    errLote.textContent=MSG_LOTE_FORMATO; errLote.style.display='block';
-    inpLote.value=''; inpLote.dataset.sujo=''; inpLote.dataset.len='0'; inpLote.focus(); return;
-  }
-  if(loteParecerEAN(lote)){
-    errLote.textContent='⚠ Isso é o código de barras (EAN) de uma peça, não um lote. Digite o lote de fabricação (10 caracteres, ex: AB12345678).';
-    errLote.style.display='block'; inpLote.value=''; inpLote.focus(); return;
-  }
-  document.getElementById('lotePopErr').style.display='none';
+  // v37: o lote não é digitado — é o lote do dia (v37LoteDoDia) da data em que a sessão começa. Assistente reaberto no
+  // meio de uma sessão que já tem peças não troca o lote (as etiquetas já impressas têm o lote dela).
+  var temTrabalho=v37TemTrabalho();
   document.getElementById('selOp').value=popOpSel;
   document.getElementById('selBaia').value=popBaiaSel;
-  sess.op=popOpSel; sess.baia=popBaiaSel; sess.ped=popPedSel; sess.tipo=popTipoSel; sess.lote=lote;
+  sess.op=popOpSel; sess.baia=popBaiaSel; sess.ped=popPedSel; sess.tipo=popTipoSel;
   sess.ultimaAtividade=Date.now(); sess.diaConfirmado=(typeof v32Hoje==='function')?v32Hoje():'';   // v32
   // v26: sess.data é carimbada em novaSess() (ao carregar a página ou ao finalizar a sessão anterior). Tablet que fica
   // ligado de um dia para o outro sem recarregar registrava a sessão com a data de ONTEM e a hora de HOJE
   // (iniciarSessaoNoServidorSeNecessario manda sess.data e a hora de agora). A data da sessão é a de quando ela COMEÇA —
   // aqui. Só reata a data de sessão ainda vazia (nenhum bipe, nenhuma caixa); reabrir o assistente no meio da sessão não mexe.
-  if(!sess.scans && !cxFech.length && !Object.keys(cxAtual||{}).length) sess.data=new Date().toLocaleDateString('pt-BR');
+  if(!temTrabalho) sess.data=new Date().toLocaleDateString('pt-BR');
+  sess.lote=(temTrabalho && /^[A-Z0-9]{10}$/.test(String(sess.lote||'')))?String(sess.lote):v37LoteDoDia(sess.data);
   salvarSess();
   validarCampos();
   fecharOv('ovOperBaia');
   iniciarSessaoNoServidorSeNecessario();
-  toast('✔ Sessão iniciada — '+popPedSel+' ('+(popTipoSel==='acabado'?'Acabado':'Componente')+')');
+  v37MarcarItens(-1); renderTabela(null);   // caixa nova já aparece com o lote
+  toast('✔ Sessão iniciada — '+popPedSel+' ('+(popTipoSel==='acabado'?'Acabado':'Componente')+') · lote '+sess.lote);
   setTimeout(focusScan,150);
 }
 // Mostra/esconde o aviso de "progresso não carregou" no topo da bipagem — some assim que
@@ -10318,11 +10389,9 @@ function relVista(v){ REL_VISTA=(v==='item')?'item':'op'; relAtualizaControles()
 
 // Lote no padrão 0085426 + letra do mês (A = jan … L = dez) + dia → a data do lote (null se não seguir o padrão).
 function relLoteData(lote,diaEmb){
-  var m=/^0085426([A-L])(\d{2})$/.exec(String(lote||'')); if(!m) return null;
-  var mes='ABCDEFGHIJKL'.indexOf(m[1])+1, dia=+m[2];
-  var p=String(diaEmb).split('-'), ano=+p[0], emb=new Date(+p[0],+p[1]-1,+p[2]);
+  var m=/^00854(\d{2})([A-L])(\d{2})$/.exec(String(lote||'')); if(!m) return null;   // v37: 00854 + ano + mês + dia
+  var mes='ABCDEFGHIJKL'.indexOf(m[2])+1, dia=+m[3], ano=2000+(+m[1]);
   var d=new Date(ano,mes-1,dia); if(dia<1||d.getMonth()!==mes-1) return null;   // 31/11 não existe
-  if(d-emb>45*864e5) d=new Date(ano-1,mes-1,dia);   // lote de dezembro embalado em janeiro
   return d;
 }
 // Lote com data depois da embalagem, ou de mais de 7 dias antes, merece conferência (ex.: J no lugar de K).
@@ -13561,20 +13630,13 @@ function v32MostrarVirada(passo){
   var qual=ontem?'de ontem':'de '+_dataBR(ini).slice(0,5);
   var resumo='<div class="v32-res"><b>'+escAttr(sess.op||'—')+'</b> · '+escAttr(sess.baia||'—')+' · Pedido <b>'+escAttr(sess.ped)+'</b> · Lote <b>'+escAttr(sess.lote||'—')+'</b><br>'+
     v32Pl(cxFech.length,'caixa','caixas')+' · '+un+' peças'+(ab?' · caixa aberta com '+v32Pl(ab,'peça','peças'):'')+' · começou em '+escAttr(_dataBR(ini))+'</div>';
-  var corpo;
-  if(passo==='lote'){
-    corpo='<p class="v32-p">Digite o <b>lote das peças de hoje</b>:</p>'+
-      '<input autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="inp" type="text" inputmode="text" style="text-transform:uppercase;width:100%" id="v32Lote" placeholder="Ex: 0085426K12" oninput="loteFiltrarEntrada(this)" onkeydown="if(event.key===\'Enter\')v32ConfirmarLote()">'+
-      '<div id="v32LoteErr" class="v32-err"></div>'+
-      '<div class="md-acts"><button type="button" class="btn-cncl" onclick="v32MostrarVirada()">Voltar</button><button type="button" class="btn-ok" id="v32LoteOk" onclick="v32ConfirmarLote()">Continuar</button></div>';
-  }else{
-    corpo='<p class="v32-p">Ficou pendente finalizar a sessão '+qual+'. <b>Deseja continuar?</b></p>'+
-      '<div class="md-acts"><button type="button" class="btn-cncl" id="v32Nao" onclick="v32Nao()">Não — finalizar</button><button type="button" class="btn-ok" id="v32Sim" onclick="v32MostrarVirada(\'lote\')">Sim — continuar</button></div>';
-  }
+  var hojeLote=v37LoteDoDia(new Date());   // v37: sem digitar — continuar = sessão nova com o lote de hoje
+  var corpo='<p class="v32-p">Ficou pendente finalizar a sessão '+qual+'. <b>Deseja continuar?</b></p>'+
+    '<p class="v32-p">Continuando, a sessão '+qual+' é finalizada e as caixas de hoje saem com o <b>lote de hoje: '+hojeLote+'</b>.</p>'+
+    '<div class="md-acts"><button type="button" class="btn-cncl" id="v32Nao" onclick="v32Nao()">Não — finalizar</button><button type="button" class="btn-ok" id="v32Sim" onclick="v32ConfirmarLote()">Sim — continuar</button></div>';
   ov.innerHTML='<div class="md" style="max-width:520px"><div class="md-hdr"><span class="md-title">Sessão '+qual+' pendente</span></div><div class="md-body">'+resumo+corpo+'</div></div>';
   ov.classList.remove('hidden');
   try{ clearTimeout(scanAutoTimer); scanBuf=''; }catch(e){}
-  if(passo==='lote') setTimeout(function(){ var i=document.getElementById('v32Lote'); if(i) i.focus(); },150);
 }
 function v32Nao(){
   V32_ESCOLHEU_NAO=sess.id;
@@ -13582,12 +13644,8 @@ function v32Nao(){
   abrirFin();
 }
 function v32ConfirmarLote(){
-  var inp=document.getElementById('v32Lote'), err=document.getElementById('v32LoteErr'); if(!inp) return;
-  var lote=(inp.value||'').trim().toUpperCase();
-  function erro(m){ err.textContent=m; err.style.display='block'; inp.value=''; inp.dataset.sujo=''; inp.dataset.len='0'; inp.focus(); }
-  if(!lote) return erro('Digite o lote — são 10 caracteres (letras e números).');
-  if(inp.dataset.sujo==='1' || !/^[0-9A-Z]{10}$/.test(lote)) return erro(MSG_LOTE_FORMATO);
-  if(loteParecerEAN(lote)) return erro('⚠ Isso é o código de barras (EAN) de uma peça, não um lote. Digite o lote de fabricação.');
+  // v37: o lote de hoje é o lote do dia — não tem o que digitar
+  var lote=v37LoteDoDia(new Date());
   if(lote===String(sess.lote||'').toUpperCase()){
     sess.diaConfirmado=v32Hoje(); sess.ultimaAtividade=Date.now(); salvarSess();
     fecharOv('ovV32Virada');
@@ -13638,7 +13696,8 @@ function v32TrocarSessao(){
   }catch(e){ addFila(payload); }
   // 2) abre a de hoje com o lote novo, mesmo operador/baia/pedido/tipo
   var nova=novaSess();
-  nova.op=velha.op; nova.baia=velha.baia; nova.ped=velha.ped; nova.tipo=velha.tipo; nova.lote=T.lote;
+  nova.op=velha.op; nova.baia=velha.baia; nova.ped=velha.ped; nova.tipo=velha.tipo;
+  nova.lote=v37LoteDoDia(new Date());   // v37: lote do dia de hoje (mesmo se a troca terminou depois da meia-noite)
   nova.data=new Date().toLocaleDateString('pt-BR'); nova.diaConfirmado=v32Hoje(); nova.ultimaAtividade=Date.now();
   nova.pedidoProgresso=null;   // a busca abaixo traz o saldo já contando as caixas da sessão de ontem
   sess=nova; cxFech=[]; cxAtual={}; V32_TROCA=null;
@@ -13651,7 +13710,7 @@ function v32TrocarSessao(){
   iniciarSessaoNoServidorSeNecessario();
   buscarProgressoParaSessAtual(sess.ped);
   validarCampos();
-  toast('✔ Sessão de ontem finalizada — sessão nova com o lote '+T.lote);
+  toast('✔ Sessão de ontem finalizada — sessão nova com o lote '+sess.lote);
   setTimeout(focusScan,200);
 }
 
@@ -13985,6 +14044,7 @@ function v34SincLote(loteSrv){
   if(typeof V32_TROCA!=='undefined' && V32_TROCA) return false;
   var antigo=String(sess.lote||'');
   sess.lote=novo; salvarSess();
+  try{ v37AtualizarLoteBip(); if(!Object.keys(cxAtual||{}).length) renderTabela(null); }catch(e){}   // v37: tela mostra o lote novo
   showFb('🏷 Lote desta sessão alterado pelo Admin: '+(antigo||'sem lote')+' → '+novo+'. A etiqueta do cliente daqui pra frente sai com o lote novo.','warn');
   toast('🏷 Lote alterado pelo Admin: '+novo);
   return true;
@@ -14013,7 +14073,7 @@ function v34SincLote(loteSrv){
    aberta, nada sendo gravado e 45 s sem toque nem bipe. A sessão, as caixas e a fila ficam no tablet (localStorage),
    então recarregar não perde nada. Em Faturamento/Admin/Pedidos só aparece o aviso com o botão "Atualizar agora".
    O build troca a versão aqui e no <meta> do topo — os dois têm de ser iguais. */
-var APP_VERSAO='v36';
+var APP_VERSAO='v37';
 var UPD={alvo:null, assinatura:null, ultimaChecagem:0, ultimoGet:0, ultimoToque:Date.now(), timer:null, aplicando:false};
 var UPD_INTERVALO_MS=5*60*1000, UPD_PARADO_MS=45*1000, UPD_GET_MS=30*60*1000, UPD_K='emb_upd1';
 
