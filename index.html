@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="app-versao" content="v38">
+<meta name="app-versao" content="v39">
 <meta name="theme-color" content="#00833E">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest-embalagem.json">
@@ -1842,6 +1842,8 @@ th[aria-sort=descending] .hx-sort::after{content:'↓';opacity:1;color:#4ade80}
 #scr-bip .btn-fin.v32-pend{box-shadow:inset 0 0 0 2px rgba(251,191,36,.75)}
 .offl{cursor:pointer}
 @media (max-width:560px){.v32-fl{flex-direction:column;align-items:stretch}.v32-fl-a{justify-content:stretch}.v32-bt{flex:1}}
+/* v39: componente em saco — campo "peças por saco" no Admin › Peças */
+.v39-dica{font-size:11px;color:var(--tm);margin-top:6px;line-height:1.45}
 /* v37: lote do dia (gerado pelo sistema) — assistente, caixa nova e cabeçalho da caixa atual */
 .v37-lote-dia{background:var(--acd);border:1px solid rgba(22,163,74,.45);border-radius:12px;padding:16px 14px 14px;margin:2px 0 14px;text-align:center}
 .v37-ld-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand2);margin-bottom:10px}
@@ -2712,13 +2714,18 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
         <h2 class="adm-panel-title">Peças</h2>
         <div class="adm-addcard">
           <div class="adm-field"><label class="adm-field-lbl">Código de barras (EAN)</label><input autocomplete="off" class="adm-input" id="addProdCod" placeholder="Ex: 7891234567890" onkeydown="if(event.key==='Enter')document.getElementById('addProdNome').focus()"></div>
-          <div class="adm-field"><label class="adm-field-lbl">Nome da Peça</label><input autocomplete="off" class="adm-input" id="addProdNome" placeholder="Ex: 10023" onkeydown="if(event.key==='Enter')addProd()"></div>
+          <div class="adm-field"><label class="adm-field-lbl">Código Sabó (nome da peça)</label><input autocomplete="off" class="adm-input" id="addProdNome" placeholder="Ex: 75170 ou 9904192" onkeydown="if(event.key==='Enter')addProd()"></div>
           <div class="adm-field" style="flex:0 0 100%">
             <label class="adm-field-lbl">Tipo — decide qual etiqueta do cliente imprime</label>
             <div style="display:flex;gap:8px">
               <button type="button" id="addProdTipoBtnAcabado" class="fat-filter active" onclick="setAddProdTipo('acabado')" style="flex:1;padding:11px;font-size:12px">Acabado</button>
               <button type="button" id="addProdTipoBtnComponente" class="fat-filter" onclick="setAddProdTipo('componente')" style="flex:1;padding:11px;font-size:12px">Componente</button>
             </div>
+          </div>
+          <div class="adm-field v39-saco" id="addProdSacoWrap" style="flex:0 0 100%;display:none">
+            <label class="adm-field-lbl" for="addProdSaco">Peças por saco — cada bipe do saco soma essa quantidade</label>
+            <input autocomplete="off" class="adm-input" id="addProdSaco" type="text" inputmode="numeric" maxlength="4" value="1" placeholder="Ex: 50" onkeydown="if(event.key==='Enter')addProd()">
+            <div class="v39-dica">Ex.: 9904192 vai em saco com 50 peças → digite 50. Etiqueta, nota e relatórios saem em peças. Peça que é bipada uma a uma: deixe 1.</div>
           </div>
           <button class="adm-btn-add wide" onclick="addProd()">Adicionar peça</button>
           <div id="addProdErr" class="adm-err"></div>
@@ -2906,8 +2913,9 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
     <div class="md-hdr"><span class="md-title">Adicionar Quantidade Manual</span><button class="md-x" onclick="fecharOv('ovQtdManual')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" width="1em" height="1em" style="vertical-align:-0.15em"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
     <div class="md-body">
       <div style="font-size:11px;color:var(--td);margin-bottom:12px">Uso restrito ao admin — soma direto na caixa atual, sem bipar um por um. Confirme o código e a quantidade exata antes de adicionar.</div>
-      <div class="md-row"><label class="lbl req">Código (EAN / QR)</label><input autocomplete="off" class="inp" type="text" id="qtdManualCod" placeholder="Bipe ou digite o código" onkeydown="if(event.key==='Enter')document.getElementById('qtdManualQtd').focus()"></div>
-      <div class="md-row"><label class="lbl req">Quantidade</label><input autocomplete="off" class="inp" type="number" id="qtdManualQtd" placeholder="Ex: 300" min="1" step="1" onkeydown="if(event.key==='Enter')confirmarQtdManual()"></div>
+      <div class="md-row"><label class="lbl req">Código (EAN / QR)</label><input autocomplete="off" class="inp" type="text" id="qtdManualCod" placeholder="Bipe ou digite o código" oninput="v39DicaManual()" onkeydown="if(event.key==='Enter')document.getElementById('qtdManualQtd').focus()"></div>
+      <div class="md-row"><label class="lbl req">Quantidade (em peças)</label><input autocomplete="off" class="inp" type="number" id="qtdManualQtd" placeholder="Ex: 300" min="1" step="1" onkeydown="if(event.key==='Enter')confirmarQtdManual()"></div>
+      <div id="qtdManualSaco" class="v39-dica" style="display:none;margin:-4px 0 10px"></div>
       <div id="qtdManualErr" style="color:var(--rd);font-size:11px;display:none"></div>
       <div class="md-acts"><button class="btn-cncl" onclick="fecharOv('ovQtdManual')">Cancelar</button><button class="btn-ok" onclick="confirmarQtdManual()">Adicionar</button></div>
     </div>
@@ -3357,8 +3365,8 @@ function _dataISO(b){ if(!b)return null; var p=String(b).split('/'); if(p.length
 function _dataBR(i){ if(!i)return ''; var p=String(i).split('-'); if(p.length!==3)return i; return p[2]+'/'+p[1]+'/'+p[0]; }
 const Backend={
   async testarConexao(){ try{ await sbFetch('GET','/operadores?select=id&limit=1',null); return {status:'ok',planilha:'Supabase'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
-  async buscarProduto(codigo){ try{ var c=encodeURIComponent(String(codigo).trim()); var r=await sbFetch('GET','/produtos?codigo=eq.'+c+'&select=nome&limit=1',null); if(r&&r.length>0)return {nome:r[0].nome,codigo:codigo,encontrado:true}; return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; }catch(e){ return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; } },
-  async listarProdutos(){ try{ var r=await sbFetch('GET','/produtos?select=codigo,nome,tipo',null); return {status:'ok',produtos:r||[]}; }catch(e){ return {status:'erro',msg:String(e)}; } },
+  async buscarProduto(codigo){ try{ var c=encodeURIComponent(String(codigo).trim()); var r; try{ r=await sbFetch('GET','/produtos?codigo=eq.'+c+'&select=nome,tipo,pecas_por_bipe&limit=1',null); }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; r=await sbFetch('GET','/produtos?codigo=eq.'+c+'&select=nome,tipo&limit=1',null); } if(r&&r.length>0)return {nome:r[0].nome,codigo:codigo,encontrado:true,tipo:r[0].tipo,pecas:r[0].pecas_por_bipe}; return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; }catch(e){ return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; } },   // v39: + tipo e saco
+  async listarProdutos(){ try{ var r; try{ r=await sbFetch('GET','/produtos?select=codigo,nome,tipo,pecas_por_bipe',null); Backend._semPecas=false; }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; r=await sbFetch('GET','/produtos?select=codigo,nome,tipo',null); } return {status:'ok',produtos:r||[]}; }catch(e){ return {status:'erro',msg:String(e)}; } },   // v39: + pecas_por_bipe (sem a coluna no banco: lista sem o saco; tenta de novo a cada leitura)
   // v24: manda também qtd_sessao (unidades desta peça na sessão, já com este bipe). Devolve {status:'ok'} | {status:'recusado'} (trava do servidor: pedido completo) | {status:'erro',rede:true|false}
   async registrarScanApp(p){
     var corpo={sessao:p.sessaoId,codigo_produto:p.codigo,nome_produto:p.nome,quantidade:p.qty,operador:p.operador,baia:p.baia,ts:p.ts};
@@ -3689,7 +3697,7 @@ const Backend={
     return {status:'ok',linhas:ordem.map(function(k){return mapa[k];})};
   }catch(e){ return {status:'erro',msg:String(e)}; } },
   async listarFaturamentosParciais(pedido){ try{ var p=encodeURIComponent(String(pedido||'').trim()); var fats=await sbFetch('GET','/faturamentos_parciais?pedido=eq.'+p+'&select=*&order=data_embalagem.asc',null); return {status:'ok',fats:(fats||[]).map(function(f){return {id:f.id,dataEmbalagem:_dataBR(f.data_embalagem),nf:f.nf||'',cliente:f.cliente||'',dataFaturamento:_dataBR(f.data_faturamento)};})}; }catch(e){ return {status:'erro',msg:String(e)}; } },
-  async salvarProduto(codigo,nome,tipo){ try{ var c=String(codigo||'').trim(),nm=String(nome||'').trim(); if(!c||!nm)return {status:'erro',msg:'Codigo e nome sao obrigatorios.'}; var tp=(tipo==='componente')?'componente':'acabado'; await sbFetch('POST','/produtos?on_conflict=codigo',{codigo:c,nome:nm,tipo:tp},{'Prefer':'resolution=merge-duplicates,return=representation'}); return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
+  async salvarProduto(codigo,nome,tipo,pecas){ try{ var c=String(codigo||'').trim(),nm=String(nome||'').trim(); if(!c||!nm)return {status:'erro',msg:'Codigo e nome sao obrigatorios.'}; var tp=(tipo==='componente')?'componente':'acabado'; var n=(tp==='componente')?v39N(pecas):1; var SQL39='Falta rodar o SQL da v39 no Supabase (coluna pecas_por_bipe) para guardar as peças por saco. A peça não foi salva.'; var corpo={codigo:c,nome:nm,tipo:tp,pecas_por_bipe:n}; var cab={'Prefer':'resolution=merge-duplicates,return=representation'}; try{ await sbFetch('POST','/produtos?on_conflict=codigo',corpo,cab); Backend._semPecas=false; }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; if(n>1) return {status:'erro',msg:SQL39}; delete corpo.pecas_por_bipe; await sbFetch('POST','/produtos?on_conflict=codigo',corpo,cab); } return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },   // v39: + pecas_por_bipe (componente)
   async excluirProduto(codigo){ try{ var c=encodeURIComponent(String(codigo||'').trim()); if(!c)return {status:'erro',msg:'Codigo vazio.'}; await sbFetch('DELETE','/produtos?codigo=eq.'+c,null); return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
   async listarTransportadoras(){ try{ var r=await sbFetch('GET','/transportadoras?select=*&order=nome.asc',null); return {status:'ok',transportadoras:r||[]}; }catch(e){ return {status:'erro',msg:String(e)}; } },
   async salvarTransportadora(id,nome,cor,estados,cidadesPorEstado,regioesPorEstado){ try{ var body={nome:nome,cor:cor,estados:estados||[],cidades_por_estado:cidadesPorEstado||{},regioes_por_estado:regioesPorEstado||{}}; if(id){ await sbFetch('PATCH','/transportadoras?id=eq.'+id,body); } else { await sbFetch('POST','/transportadoras',body); } return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
@@ -4179,8 +4187,8 @@ function carregarProdutos(){
       .withSuccessHandler(function(d){
         if(d&&d.status==='ok'){
           produtosCache={};
-          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado'};});
-          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;});
+          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe)};});
+          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos);   // v39
           try{localStorage.setItem(PK,JSON.stringify(produtosCache));}catch{}
           // se a tela Admin estiver aberta, atualiza a lista
           if(document.getElementById('scr-adm').classList.contains('active')) renderProdList();
@@ -4408,6 +4416,7 @@ function registrar(codigo){
       google.script.run
         .withSuccessHandler(function(d){
           if(d&&d.encontrado){
+            v39DoServidor(chave,d);   // v39: tipo e saco vindos do servidor
             var checagemTipo=checarContraTipo(chave);
             if(checagemTipo.status==='tipo_incompativel'){ mostrarTipoIncompativel(chave,d.nome,checagemTipo.tipoPeca); return; }
             var checagemMistura=checarMisturaCaixaAcabado(chave);
@@ -4457,20 +4466,21 @@ function contabilizar(codigo,nome){
   var op=document.getElementById('selOp').value;
   var baia=document.getElementById('selBaia').value;
   sess.op=op;sess.baia=baia;
+  var n39=v39PecasPorBipe(codigo);   // v39: componente em saco = N peças por bipe
   if(!sess.itens[codigo])sess.itens[codigo]={nome:nome,qty:0};
-  sess.itens[codigo].nome=nome;sess.itens[codigo].qty++;sess.scans++;sess.ultimaAtividade=Date.now();   // v32
+  sess.itens[codigo].nome=nome;sess.itens[codigo].qty+=n39;sess.scans+=n39;sess.ultimaAtividade=Date.now();   // v32
   if(!cxAtual[codigo])cxAtual[codigo]={nome:nome,qty:0};
-  cxAtual[codigo].nome=nome;cxAtual[codigo].qty++;
+  cxAtual[codigo].nome=nome;cxAtual[codigo].qty+=n39;
   var tot=Object.values(cxAtual).reduce(function(s,i){return s+i.qty;},0);
   document.getElementById('cxCount').textContent=tot;
   var restanteMsg=restanteDoPedidoMsg(codigo);
-  showFb('✔ '+nome+'  +1  (caixa: '+tot+')'+restanteMsg,'ok');
+  showFb('✔ '+nome+'  +'+n39+(n39>1?' (saco)':'')+'  (caixa: '+tot+')'+restanteMsg,'ok');
   atualizarLastScanPanel(codigo,nome);
   animZone('success');beepSucesso();renderTabela(codigo);renderStats();
   document.getElementById('btnCx').disabled=false;
   atualizarBtnFin();
   salvarSess();
-  enviar({tipo:'scan',codigo:codigo,nome:nome,qty:1,operador:op,baia:baia,sessaoId:sess.id,qtdSessao:sess.itens[codigo].qty,ts:new Date().toISOString()});
+  enviar({tipo:'scan',codigo:codigo,nome:nome,qty:n39,operador:op,baia:baia,sessaoId:sess.id,qtdSessao:sess.itens[codigo].qty,ts:new Date().toISOString()});
   exAposContabilizar();
 }
 
@@ -4483,7 +4493,7 @@ function checarContraPedido(codigo){
   if(!info) return {status:'fora'};
   var jaNestaSessao=(sess.itens[codigo]?sess.itens[codigo].qty:0);
   var restante=info.esperado-info.embaladoServidor-jaNestaSessao;
-  if(restante<=0){ if(sess.excessoAut&&sess.excessoAut[codigo]) return {status:'ok',restante:0,excesso:true}; return {status:'excedido'}; }   // v22: excesso autorizado (senha admin + motivo) passa
+  if(restante<v39PecasPorBipe(codigo)){ if(sess.excessoAut&&sess.excessoAut[codigo]) return {status:'ok',restante:Math.max(0,restante),excesso:true}; return {status:'excedido'}; }   // v39: o saco inteiro tem que caber no que falta   // v22: excesso autorizado (senha admin + motivo) passa
   return {status:'ok',restante:restante};
 }
 // Texto "faltam X un." pra colar no feedback de sucesso, quando há progresso de pedido carregado.
@@ -4584,6 +4594,7 @@ function abrirQtdManual(){
   document.getElementById('qtdManualCod').value='';
   document.getElementById('qtdManualQtd').value='';
   document.getElementById('qtdManualErr').style.display='none';
+  v39DicaManual();   // v39
   document.getElementById('ovQtdManual').classList.remove('hidden');
   setTimeout(function(){document.getElementById('qtdManualCod').focus();},150);
 }
@@ -4780,9 +4791,10 @@ function renderTabela(codNw){
 // Remove uma unidade do item dentro da caixa ATUAL (ainda aberta, antes de fechar).
 function removerItemCxAtual(codigo){
   if(!cxAtual[codigo])return;
-  cxAtual[codigo].qty--;
-  if(sess.itens[codigo]) sess.itens[codigo].qty=Math.max(0,sess.itens[codigo].qty-1);
-  sess.scans=Math.max(0,sess.scans-1);
+  var q39=Math.min(cxAtual[codigo].qty,v39PecasPorBipe(codigo));   // v39: componente em saco tira o saco (N peças)
+  cxAtual[codigo].qty-=q39;
+  if(sess.itens[codigo]) sess.itens[codigo].qty=Math.max(0,sess.itens[codigo].qty-q39);
+  sess.scans=Math.max(0,sess.scans-q39);
   if(cxAtual[codigo].qty<=0) delete cxAtual[codigo];
   var totalCxAtual=Object.keys(cxAtual).length;
   document.getElementById('cxCount').textContent=Object.values(cxAtual).reduce(function(s,i){return s+i.qty;},0);
@@ -4790,7 +4802,7 @@ function removerItemCxAtual(codigo){
   salvarSess();
   renderTabela(null);
   renderStats();
-  showFb('🗑 Item removido da caixa atual','warn');
+  showFb(q39>1?('🗑 Saco tirado da caixa atual ('+q39+' peças)'):'🗑 Item removido da caixa atual','warn');
 }
 
 function renderStats(){
@@ -10022,6 +10034,92 @@ function v38SenhaAdmConfere(senha){
   if(!senha) return Promise.resolve(false);
   return v38Pbkdf2(senha,v38DeHex(V38_ADM.sal),V38_ADM.voltas).then(function(d){ return v38ParaHex(d)===V38_ADM.hash; },function(){ return false; });
 }
+// ── v39: COMPONENTE EM SACO — 1 bipe = N peças ──────────────────────────────────────────────────
+// Peça componente que vai em saco com N peças iguais (ex.: Código Sabó 9904192, saco com 50): o operador bipa o
+// saco uma vez e o sistema conta N peças. Etiqueta do cliente, QR, nota e relatórios continuam em PEÇAS.
+// O número de peças por saco fica no cadastro (produtos.pecas_por_bipe, SQL da v39). Peça acabada conta sempre 1.
+var V39_PK='emb_prodx1';     // no tablet: {codigo:['c'|'a', N]} — sem internet, depois de recarregar, continua sabendo tipo e saco
+var produtosPecasCache={};   // {codigo: N} só quando N > 1
+function v39N(v){ var n=Number(v); return (isFinite(n) && Math.floor(n)===n && n>=1 && n<=9999)?n:1; }
+function v39PecasPorBipe(codigo){
+  var c=String(codigo==null?'':codigo).trim();
+  if(tipoProdutoPorCodigo(c)!=='componente') return 1;
+  return v39N(produtosPecasCache[c]);
+}
+// a coluna ainda não existe no banco (SQL da v39 não rodado): o PostgREST responde 400 e a RESPOSTA cita a coluna
+// (42703 "column produtos.pecas_por_bipe does not exist" / PGRST204 "Could not find the 'pecas_por_bipe' column").
+// Olha só a resposta, nunca o endereço (que também tem "pecas_por_bipe"): um 4xx passageiro (ex.: 429) não pode
+// fazer o tablet ler o cadastro sem o saco e passar a contar o saco como 1 peça.
+function v39ColunaFaltando(e){ var t=String(e&&e.message||e); var m=/ HTTP 4\d\d: ([\s\S]*)$/.exec(t); return !!m && /pecas_por_bipe/i.test(m[1]); }
+function v39GuardarCacheExtra(){
+  try{
+    var m={};
+    Object.keys(produtosTipoCache).forEach(function(c){
+      var n=produtosPecasCache[c]||1;
+      if(produtosTipoCache[c]==='componente' || n>1) m[c]=[produtosTipoCache[c]==='componente'?'c':'a', n];
+    });
+    localStorage.setItem(V39_PK,JSON.stringify(m));
+  }catch(e){}
+}
+function v39LerCacheExtra(){
+  try{
+    var m=JSON.parse(localStorage.getItem(V39_PK)||'null'); if(!m || typeof m!=='object') return;
+    Object.keys(m).forEach(function(c){
+      var x=m[c]; if(!x || !x.length) return;
+      if(produtosTipoCache[c]===undefined) produtosTipoCache[c]=(x[0]==='c')?'componente':'acabado';
+      var n=v39N(x[1]); if(n>1 && produtosPecasCache[c]===undefined) produtosPecasCache[c]=n;
+    });
+  }catch(e){}
+}
+// lista de peças que veio do servidor: refaz o cache de saco e guarda tipo/saco no tablet
+function v39AplicarCadastro(lista){
+  produtosPecasCache={};
+  (lista||[]).forEach(function(p){
+    var c=String(p && p.codigo!=null ? p.codigo : '').trim(), n=v39N(p && p.pecas_por_bipe);
+    if(c && n>1) produtosPecasCache[c]=n;
+  });
+  v39GuardarCacheExtra();
+}
+// peça conferida direto no servidor (cadastro ainda não carregou no tablet): guarda tipo e saco antes de contar
+function v39DoServidor(codigo,d){
+  if(!d) return;
+  var c=String(codigo).trim();
+  if(d.tipo) produtosTipoCache[c]=(d.tipo==='componente')?'componente':'acabado';
+  var n=v39N(d.pecas);
+  if(n>1) produtosPecasCache[c]=n; else delete produtosPecasCache[c];
+}
+// o saco inteiro não cabe no que falta do pedido: explica e oferece o caminho (quantidade manual ou excesso com senha)
+function v39SacoPassa(codigo,nome){
+  var n=v39PecasPorBipe(codigo), r=exRestante(codigo);
+  if(n<=1 || r===null || r<=0) return false;
+  EX_CTX={codigo:codigo,nome:nome,cb:function(){ contabilizar(codigo,nome); },manual:{qtd:n,restante:r}};
+  exOverlay('SACO PASSA DO PEDIDO',
+    'Faltam '+r+' peças de '+nome+' e cada bipe soma '+n+' (o saco inteiro) — passaria '+(n-r)+' do pedido. '+
+    'Para completar só o que falta: Quantidade manual com '+r+' peças (senha do admin). Para embalar o saco inteiro: senha do admin e o motivo.',
+    codigo,false,true);
+  animZone('error'); beepAtencao(); showFb('⛔ O saco passa do pedido: '+nome+' (faltam '+r+', o saco tem '+n+')','err');
+  return true;
+}
+// Admin › Peças: campo "peças por saco" (só para componente)
+function v39LerSaco(id){
+  var el=document.getElementById(id); if(!el) return 1;
+  var s=String(el.value||'').trim();
+  if(!/^\d{1,4}$/.test(s)) return null;
+  var n=parseInt(s,10);
+  return (n>=1 && n<=9999)?n:null;
+}
+// Quantidade manual é sempre em PEÇAS: quando o código é de componente em saco, mostra quanto vale o saco
+function v39DicaManual(){
+  var el=document.getElementById('qtdManualSaco'); if(!el) return;
+  var cod=String((document.getElementById('qtdManualCod')||{}).value||'').trim(), n=cod?v39PecasPorBipe(cod):1;
+  if(n>1){ el.textContent='Em peças: 1 saco de '+((produtosCache&&produtosCache[cod])||cod)+' = '+n+' peças (2 sacos = '+(2*n)+').'; el.style.display=''; }
+  else { el.textContent=''; el.style.display='none'; }
+}
+function v39MostrarSacoAdd(){
+  var w=document.getElementById('addProdSacoWrap'); if(!w) return;
+  w.style.display=(addProdTipoSel==='componente')?'':'none';
+}
+v39LerCacheExtra();   // ao abrir o app: tipo e saco que o tablet já conhecia (vale sem internet)
 // Alterna as abas internas do Admin
 function admTab(t){
   if(admConsulta && t!=='hist' && t!=='rel' && t!=='saldo') t='rel'; // consulta: nada de cadastros nem configurações
@@ -11634,8 +11732,10 @@ function exOverlay(titulo,sub,num,verde,comExtra){
 }
 // o tablet está no limite de uma peça: bloqueia, mas oferece o caminho com senha admin + motivo
 function mostrarSaldoExcedido(codigo,nome){
+  if(v39SacoPassa(codigo,nome)) return;   // v39: ainda falta, mas menos que um saco
   var info=sess.pedidoProgresso&&sess.pedidoProgresso[codigo], esp=info?info.esperado:null;
   EX_CTX={codigo:codigo,nome:nome,cb:function(){ contabilizar(codigo,nome); }};
+  if(v39PecasPorBipe(codigo)>1) EX_CTX.manual={qtd:v39PecasPorBipe(codigo),restante:0};   // v39: no motivo aparece "você vai somar 50" (o saco)
   exOverlay('PEDIDO CONCLUÍDO',
     'Já foi embalada a quantidade pedida de '+nome+(esp!==null?' ('+esp+' un.)':'')+'. Para embalar a mais é preciso a senha do admin e o motivo.',
     codigo,false,true);
@@ -12220,9 +12320,9 @@ function carregarProdutosAdmin(){
     google.script.run
       .withSuccessHandler(function(d){
         if(d&&d.status==='ok'){
-          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado'};});
+          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe)};});
           produtosCache={};
-          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;});
+          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos);   // v39
           try{localStorage.setItem(PK,JSON.stringify(produtosCache));}catch{}
           renderProdList();
         }else{
@@ -12269,6 +12369,7 @@ function renderProdList(){
           '<button type="button" id="editProdTipoBtnAcabado" class="fat-filter'+(editProdTipoSel==='acabado'?' active':'')+'" onclick="setEditProdTipo(\'acabado\')" style="flex:1;padding:9px;font-size:11px">Acabado</button>'+
           '<button type="button" id="editProdTipoBtnComponente" class="fat-filter'+(editProdTipoSel==='componente'?' active':'')+'" onclick="setEditProdTipo(\'componente\')" style="flex:1;padding:9px;font-size:11px">Componente</button>'+
         '</div>'+
+        (editProdTipoSel==='componente'?'<label class="adm-field-lbl" for="editProdSacoInp" style="margin:2px 0 -4px">Peças por saco (cada bipe soma)</label><input autocomplete="off" class="adm-input" id="editProdSacoInp" type="text" inputmode="numeric" maxlength="4" value="'+(p.pecas||1)+'" style="padding:10px 12px" onkeydown="if(event.key===\'Enter\')saveProdEdit(\''+codEsc2+'\')">':'')+   // v39
         '<div style="display:flex;gap:6px"><button class="adm-btn-add" style="flex:1" onclick="saveProdEdit(\''+codEsc2+'\')">Salvar</button><button class="adm-icon-btn cancel" onclick="cancelProdEdit()" title="Cancelar">'+ICO_X+'</button></div>'+
       '</div>';
     }
@@ -12280,6 +12381,7 @@ function renderProdList(){
         '<div class="prod-item-row"><span class="prod-item-tag">NOME</span><span class="prod-item-nome">'+escAttr(p.nome)+'</span></div>'+
         '<div class="prod-item-row"><span class="prod-item-tag">EAN</span><span class="prod-item-cod">'+escAttr(p.codigo)+'</span></div>'+
         '<div class="prod-item-row"><span class="prod-item-tag">TIPO</span><span class="prod-item-nome" style="color:'+tipoCor+'">'+tipoLbl+'</span></div>'+
+        (p.tipo==='componente'&&p.pecas>1?'<div class="prod-item-row"><span class="prod-item-tag">SACO</span><span class="prod-item-nome">'+p.pecas+' peças por bipe</span></div>':'')+   // v39
       '</div>'+
       '<div class="prod-item-acts">'+
         '<button class="adm-icon-btn edit" onclick="editProd(\''+codEsc+'\')" title="Editar">'+ICO_EDIT+'</button>'+
@@ -12294,6 +12396,7 @@ function setAddProdTipo(t){
   addProdTipoSel=(t==='componente')?'componente':'acabado';
   document.getElementById('addProdTipoBtnAcabado').classList.toggle('active',addProdTipoSel==='acabado');
   document.getElementById('addProdTipoBtnComponente').classList.toggle('active',addProdTipoSel==='componente');
+  v39MostrarSacoAdd();   // v39
 }
 function addProd(){
   var cod=document.getElementById('addProdCod').value.trim();
@@ -12302,6 +12405,8 @@ function addProd(){
   errEl.style.display='none';
   if(!cod||!nome){errEl.textContent='Preencha o código EAN e o nome da peça.';errEl.style.display='block';return;}
   if(produtosAdmin.some(function(p){return p.codigo===cod;})){errEl.textContent='Já existe uma peça com esse código EAN.';errEl.style.display='block';return;}
+  var saco=(addProdTipoSel==='componente')?v39LerSaco('addProdSaco'):1;   // v39
+  if(saco===null){errEl.textContent='Peças por saco: número inteiro de 1 a 9999.';errEl.style.display='block';return;}
   try{
     google.script.run
       .withSuccessHandler(function(r){
@@ -12309,12 +12414,13 @@ function addProd(){
           toast('✔ Peça adicionada');
           document.getElementById('addProdCod').value='';
           document.getElementById('addProdNome').value='';
+          document.getElementById('addProdSaco').value='1';   // v39
           setAddProdTipo('acabado');
           carregarProdutosAdmin();
         }else{ errEl.textContent='Erro: '+(r&&r.msg?r.msg:'tente de novo'); errEl.style.display='block'; }
       })
       .withFailureHandler(function(e){ errEl.textContent='Sem conexão: '+(e&&e.message?e.message:''); errEl.style.display='block'; })
-      .salvarProduto(cod,nome,addProdTipoSel);
+      .salvarProduto(cod,nome,addProdTipoSel,saco);
   }catch(e){ errEl.textContent='Sem conexão: '+e.message; errEl.style.display='block'; }
 }
 function delProd(cod){
@@ -12341,11 +12447,13 @@ function saveProdEdit(cod){
   var inp=document.getElementById('editProdNomeInp'); if(!inp)return;
   var novoNome=inp.value.trim();
   if(!novoNome){toast('O nome não pode ficar vazio');return;}
+  var saco=(editProdTipoSel==='componente')?v39LerSaco('editProdSacoInp'):1;   // v39
+  if(saco===null){toast('Peças por saco: número inteiro de 1 a 9999');return;}
   try{
     google.script.run.withSuccessHandler(function(r){
       if(r&&r.status==='ok'){ editandoCod=null; toast('✔ Peça atualizada'); carregarProdutosAdmin(); }
-      else{ toast('⚠ Não salvou — tente de novo'); }
-    }).withFailureHandler(function(){ toast('⚠ Sem conexão'); }).salvarProduto(cod,novoNome,editProdTipoSel);
+      else{ toast('⚠ '+((r&&r.msg)||'Não salvou — tente de novo')); }
+    }).withFailureHandler(function(){ toast('⚠ Sem conexão'); }).salvarProduto(cod,novoNome,editProdTipoSel,saco);
   }catch(e){ toast('⚠ Sem conexão'); }
 }
 
@@ -14168,7 +14276,7 @@ function v34SincLote(loteSrv){
    aberta, nada sendo gravado e 45 s sem toque nem bipe. A sessão, as caixas e a fila ficam no tablet (localStorage),
    então recarregar não perde nada. Em Faturamento/Admin/Pedidos só aparece o aviso com o botão "Atualizar agora".
    O build troca a versão aqui e no <meta> do topo — os dois têm de ser iguais. */
-var APP_VERSAO='v38';
+var APP_VERSAO='v39';
 var UPD={alvo:null, assinatura:null, ultimaChecagem:0, ultimoGet:0, ultimoToque:Date.now(), timer:null, aplicando:false};
 var UPD_INTERVALO_MS=5*60*1000, UPD_PARADO_MS=45*1000, UPD_GET_MS=30*60*1000, UPD_K='emb_upd1';
 
