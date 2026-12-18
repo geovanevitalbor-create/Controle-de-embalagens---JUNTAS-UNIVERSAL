@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="app-versao" content="v39">
+<meta name="app-versao" content="v40">
 <meta name="theme-color" content="#00833E">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest-embalagem.json">
@@ -1844,6 +1844,14 @@ th[aria-sort=descending] .hx-sort::after{content:'↓';opacity:1;color:#4ade80}
 @media (max-width:560px){.v32-fl{flex-direction:column;align-items:stretch}.v32-fl-a{justify-content:stretch}.v32-bt{flex:1}}
 /* v39: componente em saco — campo "peças por saco" no Admin › Peças */
 .v39-dica{font-size:11px;color:var(--tm);margin-top:6px;line-height:1.45}
+/* v40: clientes */
+.adm-row .v40-qtd{font-size:11px;color:var(--td);margin-left:auto;margin-right:8px;white-space:nowrap}
+.v40-aviso{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.45);color:var(--tx);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.45;margin:0 0 12px}
+.fat-filters .v40-filtro-cli{width:auto;min-width:170px;max-width:100%;padding:6px 32px 6px 10px;font-size:12px;margin-left:auto}
+.v40-cli-nome{font-weight:600}
+.adm-consulta .adm-tab[data-t="cli"]{display:none}
+select.adm-input,#cadPedCliente{-webkit-appearance:none;appearance:none;padding-right:38px;color-scheme:dark;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%237c8580' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
+select.adm-input option,#cadPedCliente option{background:#0a0f0c;color:#eef2ef}
 /* v37: lote do dia (gerado pelo sistema) — assistente, caixa nova e cabeçalho da caixa atual */
 .v37-lote-dia{background:var(--acd);border:1px solid rgba(22,163,74,.45);border-radius:12px;padding:16px 14px 14px;margin:2px 0 14px;text-align:center}
 .v37-ld-k{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand2);margin-bottom:10px}
@@ -2680,6 +2688,7 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
       <nav class="adm-tabs">
         <button class="adm-tab active" data-t="op" onclick="admTab('op')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>Operadores</button>
         <button class="adm-tab" data-t="baia" onclick="admTab('baia')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><path d="M12 21s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.3"/></svg></span>Baias</button>
+        <button class="adm-tab" data-t="cli" onclick="admTab('cli')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16"/><path d="M15 9h4a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h3M8 12h3M8 16h3"/></svg></span>Clientes</button>
         <button class="adm-tab" data-t="prod" onclick="admTab('prod')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><path d="M12.5 3.5H20v7.5L11 20 3.5 12.5l9-9z"/><circle cx="16.2" cy="7.2" r="1.3" fill="currentColor" stroke="none"/></svg></span>Peças</button>
         <button class="adm-tab" data-t="hist" onclick="admTab('hist')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3.5h6v2.5H9z" fill="currentColor" stroke="none"/><path d="M8.5 11h7M8.5 14.5h7M8.5 18h4.5"/></svg></span>Histórico</button>
         <button class="adm-tab" data-t="rel" onclick="admTab('rel')"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em" style="vertical-align:-0.15em;flex-shrink:0"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Relatórios</button>
@@ -2710,11 +2719,23 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
         <div class="adm-list" id="listBaia"></div>
       </section>
 
+      <section class="adm-panel" id="pane-cli">
+        <h2 class="adm-panel-title">Clientes <span class="adm-panel-count" id="cliCount"></span></h2>
+        <div class="adm-addbar">
+          <input autocomplete="off" class="adm-input" id="addCliI" maxlength="20" placeholder="Nome como sai na etiqueta (ex.: FORD)" onkeydown="if(event.key==='Enter')v40AddCliente()">
+          <button class="adm-btn-add" onclick="v40AddCliente()">Adicionar</button>
+        </div>
+        <div class="adm-hint" data-dica>Salva sozinho. O nome sai na etiqueta do cliente ("CÓDIGO FORD"). Renomear leva junto as peças e os pedidos; cliente com peça ou pedido não pode ser apagado.</div>
+        <div class="v40-aviso" id="cliAviso" style="display:none"></div>
+        <div class="adm-list" id="listCli"></div>
+      </section>
+
       <section class="adm-panel" id="pane-prod">
         <h2 class="adm-panel-title">Peças</h2>
         <div class="adm-addcard">
+          <div class="adm-field" style="flex:0 0 100%"><label class="adm-field-lbl" for="addProdCliente">Cliente — a etiqueta sai com o nome dele</label><select class="adm-input" id="addProdCliente"><option value="">Escolha o cliente…</option></select></div>
           <div class="adm-field"><label class="adm-field-lbl">Código de barras (EAN)</label><input autocomplete="off" class="adm-input" id="addProdCod" placeholder="Ex: 7891234567890" onkeydown="if(event.key==='Enter')document.getElementById('addProdNome').focus()"></div>
-          <div class="adm-field"><label class="adm-field-lbl">Código Sabó (nome da peça)</label><input autocomplete="off" class="adm-input" id="addProdNome" placeholder="Ex: 75170 ou 9904192" onkeydown="if(event.key==='Enter')addProd()"></div>
+          <div class="adm-field"><label class="adm-field-lbl">Código do cliente (nome da peça)</label><input autocomplete="off" class="adm-input" id="addProdNome" placeholder="Ex: 75170 ou 9904192" onkeydown="if(event.key==='Enter')addProd()"></div>
           <div class="adm-field" style="flex:0 0 100%">
             <label class="adm-field-lbl">Tipo — decide qual etiqueta do cliente imprime</label>
             <div style="display:flex;gap:8px">
@@ -2738,6 +2759,7 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
           <button class="fat-filter active" id="prodFiltroTipoBtnTodos" onclick="setProdFiltroTipo('')">Todos</button>
           <button class="fat-filter" id="prodFiltroTipoBtnAcabado" onclick="setProdFiltroTipo('acabado')">Acabado</button>
           <button class="fat-filter" id="prodFiltroTipoBtnComponente" onclick="setProdFiltroTipo('componente')">Componente</button>
+          <select class="rp-in v40-filtro-cli" id="prodFiltroCli" onchange="v40SetFiltroCli(this.value)" aria-label="Filtrar por cliente"><option value="">Todos os clientes</option></select>
         </div>
         <div class="adm-count" id="prodCount"></div>
         <div class="adm-list" id="prodList"><div class="adm-spin-wrap"><div class="fat-spinner"></div></div></div>
@@ -2975,7 +2997,7 @@ button.sx-more:hover{color:var(--tx);background:rgba(255,255,255,.035)}
     <div class="md-hdr"><span class="md-title">Cadastrar Pedido</span><button class="md-x" onclick="fecharOv('ovCadastrarPedido')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" width="1em" height="1em" style="vertical-align:-0.15em"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button></div>
     <div class="md-body">
       <div class="md-row"><label class="lbl req">Número do Pedido</label><input autocomplete="off" class="inp" type="text" id="cadPedNum" placeholder="Ex: PED-2025-001"><div id="cadPedNumErr" style="color:var(--rd);font-size:11px;display:none;margin-top:4px">Informe o número do pedido.</div></div>
-      <div class="md-row"><label class="lbl">Cliente</label><input autocomplete="off" class="inp" type="text" id="cadPedCliente" placeholder="Ex: Sabó"></div>
+      <div class="md-row"><label class="lbl req">Cliente</label><select class="inp" id="cadPedCliente" onchange="v40CadPedClienteMudou()"><option value="">Escolha o cliente…</option></select><div id="cadPedClienteErr" style="color:var(--rd);font-size:11px;display:none;margin-top:4px"></div></div>
       <div class="lbl" style="margin:12px 0 6px">Itens esperados</div>
       <div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">
         <button class="adm-btn-add" onclick="abrirEscolherProdutos()">Escolher Produtos</button>
@@ -3365,8 +3387,8 @@ function _dataISO(b){ if(!b)return null; var p=String(b).split('/'); if(p.length
 function _dataBR(i){ if(!i)return ''; var p=String(i).split('-'); if(p.length!==3)return i; return p[2]+'/'+p[1]+'/'+p[0]; }
 const Backend={
   async testarConexao(){ try{ await sbFetch('GET','/operadores?select=id&limit=1',null); return {status:'ok',planilha:'Supabase'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
-  async buscarProduto(codigo){ try{ var c=encodeURIComponent(String(codigo).trim()); var r; try{ r=await sbFetch('GET','/produtos?codigo=eq.'+c+'&select=nome,tipo,pecas_por_bipe&limit=1',null); }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; r=await sbFetch('GET','/produtos?codigo=eq.'+c+'&select=nome,tipo&limit=1',null); } if(r&&r.length>0)return {nome:r[0].nome,codigo:codigo,encontrado:true,tipo:r[0].tipo,pecas:r[0].pecas_por_bipe}; return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; }catch(e){ return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; } },   // v39: + tipo e saco
-  async listarProdutos(){ try{ var r; try{ r=await sbFetch('GET','/produtos?select=codigo,nome,tipo,pecas_por_bipe',null); Backend._semPecas=false; }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; r=await sbFetch('GET','/produtos?select=codigo,nome,tipo',null); } return {status:'ok',produtos:r||[]}; }catch(e){ return {status:'erro',msg:String(e)}; } },   // v39: + pecas_por_bipe (sem a coluna no banco: lista sem o saco; tenta de novo a cada leitura)
+  async buscarProduto(codigo){ return v40BuscarProduto(codigo); },   // v40: + tipo, saco e cliente
+  async listarProdutos(){ return v40ListarProdutos(); },   // v40: + cliente (sem a coluna no banco: lista como a v39)
   // v24: manda também qtd_sessao (unidades desta peça na sessão, já com este bipe). Devolve {status:'ok'} | {status:'recusado'} (trava do servidor: pedido completo) | {status:'erro',rede:true|false}
   async registrarScanApp(p){
     var corpo={sessao:p.sessaoId,codigo_produto:p.codigo,nome_produto:p.nome,quantidade:p.qty,operador:p.operador,baia:p.baia,ts:p.ts};
@@ -3697,7 +3719,7 @@ const Backend={
     return {status:'ok',linhas:ordem.map(function(k){return mapa[k];})};
   }catch(e){ return {status:'erro',msg:String(e)}; } },
   async listarFaturamentosParciais(pedido){ try{ var p=encodeURIComponent(String(pedido||'').trim()); var fats=await sbFetch('GET','/faturamentos_parciais?pedido=eq.'+p+'&select=*&order=data_embalagem.asc',null); return {status:'ok',fats:(fats||[]).map(function(f){return {id:f.id,dataEmbalagem:_dataBR(f.data_embalagem),nf:f.nf||'',cliente:f.cliente||'',dataFaturamento:_dataBR(f.data_faturamento)};})}; }catch(e){ return {status:'erro',msg:String(e)}; } },
-  async salvarProduto(codigo,nome,tipo,pecas){ try{ var c=String(codigo||'').trim(),nm=String(nome||'').trim(); if(!c||!nm)return {status:'erro',msg:'Codigo e nome sao obrigatorios.'}; var tp=(tipo==='componente')?'componente':'acabado'; var n=(tp==='componente')?v39N(pecas):1; var SQL39='Falta rodar o SQL da v39 no Supabase (coluna pecas_por_bipe) para guardar as peças por saco. A peça não foi salva.'; var corpo={codigo:c,nome:nm,tipo:tp,pecas_por_bipe:n}; var cab={'Prefer':'resolution=merge-duplicates,return=representation'}; try{ await sbFetch('POST','/produtos?on_conflict=codigo',corpo,cab); Backend._semPecas=false; }catch(e){ if(!v39ColunaFaltando(e)) throw e; Backend._semPecas=true; if(n>1) return {status:'erro',msg:SQL39}; delete corpo.pecas_por_bipe; await sbFetch('POST','/produtos?on_conflict=codigo',corpo,cab); } return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },   // v39: + pecas_por_bipe (componente)
+  async salvarProduto(codigo,nome,tipo,pecas,cliente){ return v40SalvarProduto(codigo,nome,tipo,pecas,cliente); },   // v40: + cliente
   async excluirProduto(codigo){ try{ var c=encodeURIComponent(String(codigo||'').trim()); if(!c)return {status:'erro',msg:'Codigo vazio.'}; await sbFetch('DELETE','/produtos?codigo=eq.'+c,null); return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
   async listarTransportadoras(){ try{ var r=await sbFetch('GET','/transportadoras?select=*&order=nome.asc',null); return {status:'ok',transportadoras:r||[]}; }catch(e){ return {status:'erro',msg:String(e)}; } },
   async salvarTransportadora(id,nome,cor,estados,cidadesPorEstado,regioesPorEstado){ try{ var body={nome:nome,cor:cor,estados:estados||[],cidades_por_estado:cidadesPorEstado||{},regioes_por_estado:regioesPorEstado||{}}; if(id){ await sbFetch('PATCH','/transportadoras?id=eq.'+id,body); } else { await sbFetch('POST','/transportadoras',body); } return {status:'ok'}; }catch(e){ return {status:'erro',msg:String(e)}; } },
@@ -4187,8 +4209,8 @@ function carregarProdutos(){
       .withSuccessHandler(function(d){
         if(d&&d.status==='ok'){
           produtosCache={};
-          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe)};});
-          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos);   // v39
+          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe),cliente:p.cliente?v40Nome(p.cliente):''};});
+          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos); v40AplicarCadastro(d.produtos);   // v39/v40
           try{localStorage.setItem(PK,JSON.stringify(produtosCache));}catch{}
           // se a tela Admin estiver aberta, atualiza a lista
           if(document.getElementById('scr-adm').classList.contains('active')) renderProdList();
@@ -4396,6 +4418,7 @@ function registrar(codigo){
   // Cache carregado: decisão instantânea (funciona offline)
   if(produtosCache){
     if(Object.prototype.hasOwnProperty.call(produtosCache,chave)){
+      if(v40BloqueiaCliente(chave,produtosCache[chave])) return;   // v40: peça de outro cliente
       var checagemTipo=checarContraTipo(chave);
       if(checagemTipo.status==='tipo_incompativel'){ mostrarTipoIncompativel(chave,produtosCache[chave],checagemTipo.tipoPeca); return; }
       var checagemMistura=checarMisturaCaixaAcabado(chave);
@@ -4416,7 +4439,8 @@ function registrar(codigo){
       google.script.run
         .withSuccessHandler(function(d){
           if(d&&d.encontrado){
-            v39DoServidor(chave,d);   // v39: tipo e saco vindos do servidor
+            v39DoServidor(chave,d); v40DoServidor(chave,d);   // v39/v40: tipo, saco e cliente vindos do servidor
+            if(v40BloqueiaCliente(chave,d.nome)) return;   // v40: peça de outro cliente
             var checagemTipo=checarContraTipo(chave);
             if(checagemTipo.status==='tipo_incompativel'){ mostrarTipoIncompativel(chave,d.nome,checagemTipo.tipoPeca); return; }
             var checagemMistura=checarMisturaCaixaAcabado(chave);
@@ -4608,6 +4632,8 @@ function confirmarQtdManual(){
   if(!Object.prototype.hasOwnProperty.call(produtosCache,cod)){
     err.textContent='Código não cadastrado — cadastre em Admin › Peças antes de adicionar.';err.style.display='block';return;
   }
+  var c40=v40ConflitoCliente(cod);   // v40: peça de outro cliente
+  if(c40){err.textContent='Essa peça é do cliente '+c40.peca+' e este pedido é do cliente '+c40.pedido+' — não é permitido misturar clientes.';err.style.display='block';return;}
   var checagemTipoManual=checarContraTipo(cod);
   if(checagemTipoManual.status==='tipo_incompativel'){
     var tipoSessaoLblM=sess.tipo==='acabado'?'Acabado':'Componente';
@@ -5511,7 +5537,7 @@ function abrirFaturarPedido(idx){
     '<div class="fat-resumo-row"><span class="fat-resumo-key">Unidades</span><span class="fat-resumo-val">'+totalUnid+'</span></div>'+
     '<div class="fat-resumo-row"><span class="fat-resumo-key">Peso total</span><span class="fat-resumo-val">'+(p.peso||'—')+' kg</span></div>';
 
-  document.getElementById('fatCliente').value='';
+  document.getElementById('fatCliente').value=v40ClienteDoPedido(p.pedido,'');   // v40: cliente do pedido
   document.getElementById('fatData').value=new Date().toISOString().split('T')[0];
   document.getElementById('fatNF').value='';
   document.getElementById('fatTransp').value=p.cliTransp||'';
@@ -5622,7 +5648,8 @@ var cadPedItens=[]; // rascunho local dos itens do pedido sendo cadastrado, até
 function abrirCadastrarPedido(){
   cadPedItens=[];
   document.getElementById('cadPedNum').value='';
-  document.getElementById('cadPedCliente').value='';
+  v40PreencherSelect('cadPedCliente',V40_SEM_SQL?V40_SABO:''); document.getElementById('cadPedClienteErr').style.display='none';   // v40 (sem o SQL só existe SABÓ)
+  if(V40_CLIENTES===null) v40CarregarClientes();
   document.getElementById('cadPedNumErr').style.display='none';
   document.getElementById('cadPedItensErr').style.display='none';
   renderCadPedItens();
@@ -5663,6 +5690,7 @@ function cadPedAdicionar(codigo,nome,qtd){
 // ── Escolher Produtos: lista com busca por nome + seleção múltipla ──
 var escProdQtds={}; // {codigo: quantidade} — presença na lista = selecionado
 function abrirEscolherProdutos(){
+  if(!v40ExigirClientePedido()) return;   // v40
   escProdQtds={};
   document.getElementById('escProdBusca').value='';
   renderEscolherProdutos();
@@ -5671,7 +5699,7 @@ function abrirEscolherProdutos(){
 }
 function renderEscolherProdutos(){
   var q=(document.getElementById('escProdBusca').value||'').trim().toLowerCase();
-  var lista=(produtosAdmin||[]).filter(function(p){ return !q || String(p.nome).toLowerCase().indexOf(q)!==-1 || String(p.codigo).toLowerCase().indexOf(q)!==-1; });
+  var lista=(produtosAdmin||[]).filter(function(p){ return v40DoClientePedido(p) && (!q || String(p.nome).toLowerCase().indexOf(q)!==-1 || String(p.codigo).toLowerCase().indexOf(q)!==-1); });   // v40
   var el=document.getElementById('escProdLista');
   var nSel=Object.keys(escProdQtds).length;
   var btn=document.getElementById('btnAdicionarSelecionados');
@@ -5780,6 +5808,7 @@ function handleImportExcelPedido(fileInput){
   var file=fileInput.files&&fileInput.files[0];
   fileInput.value=''; // permite reimportar o mesmo arquivo de novo depois, se precisar
   if(!file)return;
+  if(!v40ExigirClientePedido()) return;   // v40
   if(!produtosCache){toast('Cadastro de peças ainda não carregou — aguarde a conexão e tente de novo');return;}
   var reader=new FileReader();
   reader.onload=function(e){
@@ -5808,14 +5837,14 @@ function handleImportExcelPedido(fileInput){
 // (ex: Código Sabó), não o codigo_produto (esse é o código de barras, usado só pra bipagem).
 function processarImportExcelPedido(rows){
   var porNome={};
-  Object.keys(produtosCache).forEach(function(cod){ porNome[String(produtosCache[cod]).trim().toLowerCase()]=cod; });
+  Object.keys(produtosCache).forEach(function(cod){ if(!v40CodDoClientePedido(cod)) return; porNome[String(produtosCache[cod]).trim().toLowerCase()]=cod; });   // v40: só peças do cliente do pedido
   var validos=[], naoAchados=[];
   (rows||[]).forEach(function(r){
     var nomeRaw=String(r['Peça']!=null?r['Peça']:(r['peça']!=null?r['peça']:(r['Produto']!=null?r['Produto']:(r['produto']!=null?r['produto']:'')))).trim();
     var qtd=parseInt(r['Quantidade']!=null?r['Quantidade']:(r['quantidade']!=null?r['quantidade']:0),10);
     if(!nomeRaw||!qtd||qtd<=0)return;
     var cod=porNome[nomeRaw.toLowerCase()];
-    if(!cod){ naoAchados.push(nomeRaw); return; }
+    if(!cod){ naoAchados.push(v40AnotarOutroCliente(nomeRaw)); return; }   // v40
     validos.push({codigo:cod,qtd:qtd});
   });
   if(!validos.length&&!naoAchados.length){ toast('Planilha vazia ou sem as colunas Peça/Quantidade'); return; }
@@ -5836,6 +5865,7 @@ function salvarPedidoEsperado(){
   var ok=true;
   if(!num){document.getElementById('cadPedNumErr').style.display='block';ok=false;} else{document.getElementById('cadPedNumErr').style.display='none';}
   if(!cadPedItens.length){document.getElementById('cadPedItensErr').style.display='block';ok=false;} else{document.getElementById('cadPedItensErr').style.display='none';}
+  if(!v40ValidarPedido()) ok=false;   // v40: cliente obrigatório e itens do mesmo cliente
   if(!ok)return;
   salvandoPedidoEsperado=true;
   try{
@@ -7610,7 +7640,7 @@ function abrirAdicionarItemPedido(pedidoId){
 }
 function renderAddItemLista(){
   var q=(document.getElementById('addItemBusca').value||'').trim().toLowerCase();
-  var lista=(produtosAdmin||[]).filter(function(p){ return !q||String(p.nome).toLowerCase().indexOf(q)!==-1||String(p.codigo).toLowerCase().indexOf(q)!==-1; });
+  var lista=(produtosAdmin||[]).filter(function(p){ return v40DoClienteDoPedidoId(p,addItemPedIdCtx)&&(!q||String(p.nome).toLowerCase().indexOf(q)!==-1||String(p.codigo).toLowerCase().indexOf(q)!==-1); });   // v40
   var el=document.getElementById('addItemLista');
   if(!lista.length){ el.innerHTML='<div style="font-size:12px;color:var(--td);padding:12px;text-align:center">Nenhum produto encontrado.</div>'; return; }
   el.innerHTML=lista.slice(0,100).map(function(p){
@@ -7671,14 +7701,14 @@ function handleImportExcelItemPedido(fileInput,pedidoId){
 // Casa pelo "nome" (código curto do cliente), não pelo codigo_produto (código de barras).
 async function processarImportExcelItemPedido(rows,pedidoId){
   var porNome={};
-  Object.keys(produtosCache).forEach(function(cod){ porNome[String(produtosCache[cod]).trim().toLowerCase()]=cod; });
+  Object.keys(produtosCache).forEach(function(cod){ if(!v40CodDoClienteDoPedidoId(cod,pedidoId)) return; porNome[String(produtosCache[cod]).trim().toLowerCase()]=cod; });   // v40
   var paraAdicionar=[], naoAchados=[];
   (rows||[]).forEach(function(r){
     var nomeRaw=String(r['Peça']!=null?r['Peça']:(r['peça']!=null?r['peça']:(r['Produto']!=null?r['Produto']:(r['produto']!=null?r['produto']:'')))).trim();
     var qtd=parseInt(r['Quantidade']!=null?r['Quantidade']:(r['quantidade']!=null?r['quantidade']:0),10);
     if(!nomeRaw||!qtd||qtd<=0)return;
     var cod=porNome[nomeRaw.toLowerCase()];
-    if(!cod){ naoAchados.push(nomeRaw); return; }
+    if(!cod){ naoAchados.push(v40AnotarOutroCliente(nomeRaw)); return; }   // v40
     paraAdicionar.push({codigo:cod,nome:produtosCache[cod],qtd:qtd});
   });
   if(!paraAdicionar.length&&!naoAchados.length){ toast('Planilha vazia ou sem as colunas Peça/Quantidade'); return; }
@@ -8491,7 +8521,7 @@ var fatDiaCtx=null; // {pedido, data, dataBR} do dia sendo faturado
 function abrirFaturarDia(pedido,data,dataBR,sessao){
   fatDiaCtx={pedido:pedido,data:data,dataBR:dataBR,sessao:sessao||null,modo:'dia'};
   document.getElementById('fatDiaTitulo').textContent='Faturar '+pedido+' — '+dataBR;
-  document.getElementById('fatDiaCliente').value='';
+  document.getElementById('fatDiaCliente').value=v40ClienteDoPedido(pedido,'');   // v40
   document.getElementById('fatDiaNF').value='';
   document.getElementById('fatDiaValorCom').value='';
   document.getElementById('fatDiaValorSem').value='';
@@ -8548,7 +8578,7 @@ function abrirFaturarTudo(pedido,sessoesEscolhidas){
   fatDiaCtx={pedido:pedido,sessoesEscolhidas:sessoesEscolhidas,modo:'tudo'};
   var n=sessoesEscolhidas.length;
   document.getElementById('fatDiaTitulo').textContent='Faturar '+pedido+' — '+n+' finalização'+(n===1?'':'ões')+' selecionada'+(n===1?'':'s');
-  document.getElementById('fatDiaCliente').value='';
+  document.getElementById('fatDiaCliente').value=v40ClienteDoPedido(pedido,'');   // v40
   document.getElementById('fatDiaNF').value='';
   document.getElementById('fatDiaValorCom').value='';
   document.getElementById('fatDiaValorSem').value='';
@@ -10120,6 +10150,353 @@ function v39MostrarSacoAdd(){
   w.style.display=(addProdTipoSel==='componente')?'':'none';
 }
 v39LerCacheExtra();   // ao abrir o app: tipo e saco que o tablet já conhecia (vale sem internet)
+// ── v40: CLIENTES — cada peça e cada pedido têm cliente; o tablet só bipa peça do cliente do pedido ─────────
+// Lista de clientes: tabela clientes_embalagem (SQL da v40) — só o nome, como sai na etiqueta ("SABÓ", "FORD").
+// produtos.cliente e pedidos.cliente apontam para ela pelo nome (renomear no Admin leva junto). A etiqueta do cliente
+// continua no padrão do Sabó: só "CÓDIGO SABÓ" vira "CÓDIGO <cliente do pedido>". Sem o SQL da v40 o app funciona
+// como a v39 (só SABÓ, sem a trava). Regra: na dúvida (cliente da peça ou do pedido desconhecido) NÃO trava.
+var V40_SABO='SABÓ';
+var V40_K_PROD='emb_prodcli1', V40_K_CLI='emb_cli1', V40_K_PED='emb_pedcli1', V40_K_SEMSQL='emb_semsql40';   // guardados no tablet (sem internet)
+var produtosClienteCache={};   // {codigo: cliente} — só quando o banco já tem a coluna produtos.cliente
+var V40_CLIENTES=null;         // ['FORD','SABÓ',…] — null = ainda não sei
+var V40_SEM_SQL=false;         // o banco ainda não tem a tabela clientes_embalagem
+var V40_PEDCLI={};             // {pedido: cliente}
+var V40_EDIT='', v40FiltroCli='', v40EditCli='';   // V40_EDIT = NOME do cliente sendo renomeado (não a posição: a lista pode mudar no meio)
+var SQL40='Falta rodar o SQL da v40 no Supabase (clientes) para guardar o cliente da peça. A peça não foi salva.';
+function v40Chave(s){ return String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/\s+/g,' ').trim(); }
+function v40Nome(s){ return String(s==null?'':s).replace(/\s+/g,' ').trim().toUpperCase(); }
+function v40Mesmo(a,b){ return v40Chave(a)===v40Chave(b); }
+function v40Guardar(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function v40Ler(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+function v40Codigo(e){ var t=String(e&&e.message||e); var m=/"code"\s*:\s*"([^"]+)"/.exec(t); return m?m[1]:''; }
+// coluna ainda não existe no banco: o PostgREST responde 42703 (leitura) ou PGRST204 (gravação) e a RESPOSTA cita o nome
+// dela (nunca o endereço, que também cita). Só o código + o nome: o aviso do gatilho ("Cliente … não está cadastrado") não conta.
+function v40Falta(e,coluna){ var t=String(e&&e.message||e); var m=/ HTTP 4\d\d: ([\s\S]*)$/.exec(t); if(!m) return false; var c=v40Codigo(e); return (c==='42703'||c==='PGRST204') && new RegExp('\\b'+coluna+'\\b','i').test(m[1]); }
+// tabela clientes_embalagem ainda não existe: 404 (PGRST205/42P01) citando o nome. Duplicado (23505) também cita a tabela — não conta.
+function v40TabelaFalta(e){ var t=String(e&&e.message||e); var m=/ HTTP (4\d\d): ([\s\S]*)$/.exec(t); if(!m || !/clientes_embalagem/i.test(m[2])) return false; var c=v40Codigo(e); if(/^23/.test(c)) return false; return m[1]==='404' || c==='PGRST205' || c==='42P01'; }
+// mensagem do banco para mostrar ("Cliente "X" não está cadastrado — cadastre em Admin › Clientes.")
+function v40MsgErro(e){ var t=String(e&&e.message||e); var m=/"message"\s*:\s*"((?:[^"\\]|\\.)*)"/.exec(t); if(m && /cadastrad/i.test(m[1])){ try{ return JSON.parse('"'+m[1]+'"'); }catch(x){ return m[1]; } } return t; }
+
+// ── cadastro de peças: lê pedindo as colunas novas; sem elas no banco, tira a que falta e lê de novo ──
+async function v40LerProdutos(filtro){
+  var cols=['pecas_por_bipe','cliente'];
+  for(var k=0;k<3;k++){
+    try{
+      var r=await sbFetch('GET','/produtos?'+(filtro?filtro+'&':'')+'select='+['codigo','nome','tipo'].concat(cols).join(','),null);
+      Backend._semPecas=cols.indexOf('pecas_por_bipe')<0; Backend._semCliente=cols.indexOf('cliente')<0;
+      return r||[];
+    }catch(e){
+      var faltam=cols.filter(function(c){ return v40Falta(e,c); });
+      if(!faltam.length) throw e;
+      cols=cols.filter(function(c){ return faltam.indexOf(c)<0; });
+    }
+  }
+  throw new Error('Não consegui ler o cadastro de peças.');
+}
+async function v40ListarProdutos(){ try{ return {status:'ok',produtos:await v40LerProdutos('')}; }catch(e){ return {status:'erro',msg:String(e)}; } }
+async function v40BuscarProduto(codigo){
+  try{
+    var r=await v40LerProdutos('codigo=eq.'+encodeURIComponent(String(codigo).trim())+'&limit=1');
+    if(r&&r.length>0) return {nome:r[0].nome,codigo:codigo,encontrado:true,tipo:r[0].tipo,pecas:r[0].pecas_por_bipe,cliente:r[0].cliente};
+    return {nome:'Produto '+codigo,codigo:codigo,encontrado:false};
+  }catch(e){ return {nome:'Produto '+codigo,codigo:codigo,encontrado:false}; }
+}
+async function v40SalvarProduto(codigo,nome,tipo,pecas,cliente){
+  try{
+    var c=String(codigo||'').trim(), nm=String(nome||'').trim();
+    if(!c||!nm) return {status:'erro',msg:'Codigo e nome sao obrigatorios.'};
+    var tp=(tipo==='componente')?'componente':'acabado', n=(tp==='componente')?v39N(pecas):1, cli=v40Nome(cliente);
+    var SQL39='Falta rodar o SQL da v39 no Supabase (coluna pecas_por_bipe) para guardar as peças por saco. A peça não foi salva.';
+    var corpo={codigo:c,nome:nm,tipo:tp,pecas_por_bipe:n}; if(cli) corpo.cliente=cli;
+    var cab={'Prefer':'resolution=merge-duplicates,return=representation'};
+    for(var k=0;k<3;k++){
+      try{ await sbFetch('POST','/produtos?on_conflict=codigo',corpo,cab); return {status:'ok'}; }
+      catch(e){
+        if(corpo.pecas_por_bipe!==undefined && v40Falta(e,'pecas_por_bipe')){ Backend._semPecas=true; if(n>1) return {status:'erro',msg:SQL39}; delete corpo.pecas_por_bipe; continue; }
+        if(corpo.cliente!==undefined && v40Falta(e,'cliente')){ Backend._semCliente=true; if(!v40Mesmo(cli,V40_SABO)) return {status:'erro',msg:SQL40}; delete corpo.cliente; continue; }
+        throw e;
+      }
+    }
+    return {status:'erro',msg:'Não salvou — tente de novo.'};
+  }catch(e){ return {status:'erro',msg:v40MsgErro(e)}; }
+}
+
+// ── lista de clientes e cliente de cada pedido (Backend novo) ──
+Backend.listarClientes=async function(){
+  try{ var r=await sbFetch('GET','/clientes_embalagem?select=nome&order=id.asc',null); return {status:'ok',clientes:(r||[]).map(function(x){ return x.nome; })}; }
+  catch(e){ if(v40TabelaFalta(e)) return {status:'semTabela'}; return {status:'erro',msg:String(e)}; }
+};
+Backend.adicionarCliente=async function(nome){
+  var v=v40Nome(nome); if(!v) return {status:'erro',msg:'Digite o nome do cliente.'};
+  try{ await sbFetch('POST','/clientes_embalagem',{nome:v},{'Prefer':'return=representation'}); return {status:'ok'}; }
+  catch(e){ if(v40TabelaFalta(e)) return {status:'erro',msg:'Falta rodar o SQL da v40 no Supabase.'}; if(v40Codigo(e)==='23505') return {status:'erro',msg:'Esse cliente já existe.'}; return {status:'erro',msg:String(e)}; }
+};
+Backend.renomearCliente=async function(antigo,novo){
+  var v=v40Nome(novo); if(!v) return {status:'erro',msg:'O nome não pode ficar vazio.'};
+  try{
+    var r=await sbFetch('PATCH','/clientes_embalagem?nome=eq.'+encodeURIComponent(String(antigo||'')),{nome:v},{'Prefer':'return=representation'});
+    if(!r||!r.length) return {status:'erro',msg:'Não achei esse cliente (alguém mudou agora?) — recarregue a lista.'};
+    return {status:'ok'};
+  }catch(e){ if(v40Codigo(e)==='23505') return {status:'erro',msg:'Já existe um cliente com esse nome.'}; return {status:'erro',msg:String(e)}; }
+};
+Backend.excluirCliente=async function(nome){
+  try{
+    var r=await sbFetch('DELETE','/clientes_embalagem?nome=eq.'+encodeURIComponent(String(nome||'')),null,{'Prefer':'return=representation'});
+    if(!r||!r.length) return {status:'erro',msg:'Não achei esse cliente (alguém mudou agora?) — recarregue a lista.'};
+    return {status:'ok'};
+  }catch(e){ if(v40Codigo(e)==='23503') return {status:'erro',msg:'Não dá para apagar: ainda tem peça ou pedido desse cliente. Troque o cliente deles antes.'}; return {status:'erro',msg:String(e)}; }
+};
+Backend.listarPedidosClientes=async function(){
+  try{ var r=await sbFetch('GET','/pedidos?select=pedido,cliente&order=id.desc&limit=1000',null); return {status:'ok',pedidos:r||[]}; }
+  catch(e){ return {status:'erro',msg:String(e)}; }
+};
+// toda lista de pedidos que o app já lê (assistente, Faturamento) também atualiza o cliente de cada pedido
+(function(){
+  var orig=Backend.listarPedidosEsperados; if(typeof orig!=='function') return;
+  Backend.listarPedidosEsperados=async function(){
+    var r=await orig.apply(Backend,arguments);
+    try{ if(r&&r.status==='ok'){ v40GuardarPedidos(r.pedidos); if(V40_SEM_SQL || V40_CLIENTES===null) v40RecarregarListasLogo(); } }catch(e){}   // rodaram o SQL agora? o assistente já fica sabendo
+    return r;
+  };
+})();
+function v40GuardarPedidos(lista){
+  (lista||[]).forEach(function(p){ if(p && p.pedido!=null && p.cliente) V40_PEDCLI[String(p.pedido)]=v40Nome(p.cliente); });
+  v40Guardar(V40_K_PED,V40_PEDCLI);
+}
+function v40CarregarClientes(cb){
+  try{
+    google.script.run
+      .withSuccessHandler(function(r){
+        if(r&&r.status==='ok'){ V40_SEM_SQL=false; V40_CLIENTES=(r.clientes||[]).map(v40Nome).filter(Boolean); v40Guardar(V40_K_CLI,V40_CLIENTES); v40Guardar(V40_K_SEMSQL,false); }
+        else if(r&&r.status==='semTabela'){ V40_SEM_SQL=true; V40_CLIENTES=[V40_SABO]; v40Guardar(V40_K_SEMSQL,true); }
+        v40AtualizarSelects(); if(cb) cb(r);
+      })
+      .withFailureHandler(function(){ if(cb) cb(null); })
+      .listarClientes();
+  }catch(e){ if(cb) cb(null); }
+}
+function v40CarregarPedidosClientes(){
+  try{ google.script.run.withSuccessHandler(function(r){ if(r&&r.status==='ok') v40GuardarPedidos(r.pedidos); }).withFailureHandler(function(){}).listarPedidosClientes(); }catch(e){}
+}
+var V40_ULT_RECARGA=0;
+function v40RecarregarListasLogo(){   // nome que o tablet ainda não conhece: busca de novo (no máximo a cada 30 s)
+  if(Date.now()-V40_ULT_RECARGA<30000) return;
+  V40_ULT_RECARGA=Date.now(); v40CarregarClientes(); v40CarregarPedidosClientes();
+}
+
+// ── cliente de cada peça (cadastro) ──
+function v40AplicarCadastro(lista){
+  if(!lista||!lista.length) return;
+  var temCol=lista.some(function(p){ return p && Object.prototype.hasOwnProperty.call(p,'cliente'); });
+  produtosClienteCache={};
+  if(temCol) lista.forEach(function(p){ var c=String(p&&p.codigo!=null?p.codigo:'').trim(); if(c && p.cliente) produtosClienteCache[c]=v40Nome(p.cliente); });
+  v40Guardar(V40_K_PROD,produtosClienteCache);
+  if(temCol && V40_CLIENTES && lista.some(function(p){ return p.cliente && !v40NaLista(p.cliente); })) v40RecarregarListasLogo();
+}
+function v40DoServidor(codigo,d){   // peça conferida direto no servidor (cadastro ainda não carregou no tablet)
+  if(!d || !d.cliente) return;
+  produtosClienteCache[String(codigo).trim()]=v40Nome(d.cliente); v40Guardar(V40_K_PROD,produtosClienteCache);
+}
+function v40NaLista(n){ return (V40_CLIENTES||[]).some(function(x){ return v40Mesmo(x,n); }); }
+
+// ── cliente de cada pedido ──
+function v40ClienteDoPedido(ped,padrao){
+  var p=String(ped==null?'':ped);
+  if(p && V40_PEDCLI[p]) return V40_PEDCLI[p];
+  if(p && typeof sess!=='undefined' && sess && String(sess.ped)===p && sess.cliente) return v40Nome(sess.cliente);
+  return padrao===undefined?'':padrao;
+}
+function v40ClienteParaSessao(ped){   // ao começar a sessão: o pedido escolhido no assistente já traz o cliente
+  var p=(typeof pedidosParaPopCache!=='undefined'?pedidosParaPopCache:[]).find(function(x){ return x.pedido===ped; });
+  if(p && p.cliente) return v40Nome(p.cliente);
+  var m=V40_PEDCLI[String(ped)]; return m?m:'';
+}
+function v40ClienteDaSessao(){ if(typeof sess==='undefined' || !sess || !sess.ped) return ''; return v40ClienteDoPedido(sess.ped,''); }
+// sem o SQL da v40 o cliente do pedido é texto livre ("Sabó Ltda"…): a etiqueta continua "CÓDIGO SABÓ", como antes
+function v40NomeEtiqueta(pedido){ if(V40_SEM_SQL) return escAttr(V40_SABO); return escAttr(v40ClienteDoPedido(pedido,V40_SABO)||V40_SABO); }
+
+// ── a trava: peça de um cliente no pedido de outro ──
+// null = pode bipar. Não trava sem saber (peça ou pedido sem cliente) nem com nome que saiu da lista (renomeado).
+function v40ConflitoCliente(codigo){
+  var cp=produtosClienteCache[String(codigo==null?'':codigo).trim()]; if(!cp) return null;
+  var cd=v40ClienteDaSessao(); if(!cd) return null;
+  if(v40Mesmo(cp,cd)) return null;
+  if(V40_CLIENTES && V40_CLIENTES.length && (!v40NaLista(cp) || !v40NaLista(cd))){ v40RecarregarListasLogo(); return null; }
+  return {peca:v40Nome(cp), pedido:v40Nome(cd)};
+}
+function v40BloqueiaCliente(codigo,nome){
+  var c=v40ConflitoCliente(codigo); if(!c) return false;
+  var nm=nome||codigo;
+  document.getElementById('scanInput').disabled=true;
+  var bc=document.getElementById('btnBipCam'); if(bc) bc.disabled=true;
+  try{ if(bipCamStream && bipCamInterval){ clearInterval(bipCamInterval); bipCamInterval=null; } }catch(e){}
+  document.getElementById('naoExisteTitle').textContent='PEÇA DE OUTRO CLIENTE';
+  document.getElementById('naoExisteSub').textContent=nm+' é do cliente '+c.peca+' — este pedido ('+sess.ped+') é do cliente '+c.pedido+'. Não é permitido misturar clientes. Separe a peça; se o cadastro estiver errado, corrija em Admin › Peças.';
+  document.getElementById('naoExisteCod').textContent=codigo;
+  var x=document.getElementById('naoExisteExtra'); if(x) x.classList.add('hidden');
+  document.getElementById('naoExisteOv').classList.remove('hidden');
+  animZone('error'); beepAtencao(); showFb('⛔ Peça de outro cliente: '+nm+' é do '+c.peca,'err');
+  setTimeout(function(){ var b=document.getElementById('naoExisteBtn'); if(b) b.focus(); },50);
+  return true;
+}
+
+// ── listas de escolha (Admin › Peças, filtro, cadastro de pedido) ──
+function v40Ordenados(){ return (V40_CLIENTES||[]).slice().sort(function(a,b){ return a.localeCompare(b,'pt-BR'); }); }
+function v40Opcoes(valor,vazio){
+  var L=v40Ordenados(), v=v40Nome(valor);
+  if(v && !L.some(function(x){ return v40Mesmo(x,v); })) L.push(v);
+  var h=(vazio!==null?'<option value="">'+escAttr(V40_CLIENTES===null?'Carregando clientes…':(vazio||'Escolha o cliente…'))+'</option>':'');
+  return h+L.map(function(n){ return '<option value="'+escAttr(n)+'"'+(v&&v40Mesmo(n,v)?' selected':'')+'>'+escAttr(n)+'</option>'; }).join('');
+}
+function v40PreencherSelect(id,valor,vazio){
+  var el=document.getElementById(id); if(!el) return;
+  var atual=(valor===undefined)?el.value:valor;
+  el.innerHTML=v40Opcoes(atual,vazio);
+  if(!atual) el.value='';
+}
+function v40AtualizarSelects(){
+  var ap=document.getElementById('addProdCliente');   // sem o SQL da v40 só existe SABÓ: já vem escolhido (como antes)
+  v40PreencherSelect('addProdCliente',(V40_SEM_SQL && ap && !ap.value)?V40_SABO:undefined);
+  v40PreencherSelect('prodFiltroCli',v40FiltroCli,'Todos os clientes');
+  var cp=document.getElementById('cadPedCliente');
+  v40PreencherSelect('cadPedCliente',(V40_SEM_SQL && cp && !cp.value)?V40_SABO:undefined);
+  if(document.getElementById('editProdCliSel')) v40PreencherSelect('editProdCliSel',v40EditCli);
+  if(document.getElementById('pane-cli') && document.getElementById('pane-cli').classList.contains('active')) v40RenderClientes();
+}
+
+// ── Admin › Peças ──
+function v40SetFiltroCli(v){ v40FiltroCli=v||''; renderProdList(); }
+function v40BateCli(p){ return !v40FiltroCli || v40Mesmo(p.cliente||'',v40FiltroCli); }
+function v40LinhaCliente(p){ return p.cliente?'<div class="prod-item-row"><span class="prod-item-tag">CLIENTE</span><span class="prod-item-nome v40-cli-nome">'+escAttr(p.cliente)+'</span></div>':''; }
+function v40CampoEditar(p){
+  return '<label class="adm-field-lbl" for="editProdCliSel" style="margin:2px 0 -4px">Cliente</label>'+
+    '<select class="adm-input" id="editProdCliSel" onchange="v40EditCli=this.value" style="padding:10px 12px">'+v40Opcoes(v40EditCli,'Escolha o cliente…')+'</select>';
+}
+function v40ClienteEscolhido(id){ var el=document.getElementById(id); return el?v40Nome(el.value):''; }
+
+// ── Admin › Clientes ──
+function v40AbrirClientes(){
+  V40_EDIT=''; v40RenderClientes();
+  v40CarregarClientes(function(){ v40RenderClientes(); });
+}
+function v40ContarPecas(){ var m={}; (produtosAdmin||[]).forEach(function(p){ if(p.cliente){ var k=v40Chave(p.cliente); m[k]=(m[k]||0)+1; } }); return m; }
+function v40RenderClientes(){
+  var el=document.getElementById('listCli'); if(!el) return;
+  var av=document.getElementById('cliAviso');
+  if(av){ av.style.display=V40_SEM_SQL?'block':'none'; av.textContent=V40_SEM_SQL?'Falta rodar o SQL da v40 no Supabase. Até lá o sistema funciona como antes: só SABÓ e sem a trava de cliente.':''; }
+  var L=v40Ordenados();
+  var cnt=document.getElementById('cliCount'); if(cnt) cnt.textContent=L.length?('('+L.length+')'):'';
+  if(V40_CLIENTES===null){ el.innerHTML='<div class="adm-spin-wrap"><div class="fat-spinner"></div></div>'; return; }
+  var np=v40ContarPecas();
+  var ant=document.getElementById('editCliInp'), digitado=ant?ant.value:null;   // a lista pode ser redesenhada enquanto digita
+  if(V40_EDIT && L.indexOf(V40_EDIT)<0) V40_EDIT='';   // o cliente sendo renomeado sumiu da lista (outro tablet mudou)
+  el.innerHTML=L.map(function(n,i){
+    if(V40_EDIT && V40_EDIT===n) return '<div class="adm-row full" style="gap:6px">'+
+      '<input autocomplete="off" class="adm-input" id="editCliInp" maxlength="20" value="'+escAttr(digitado!==null?digitado:n)+'" style="padding:11px 12px" onkeydown="if(event.key===\'Enter\')v40SalvarCliente()">'+
+      '<button class="adm-btn-add" onclick="v40SalvarCliente()" style="padding:0 14px">Salvar</button>'+
+      '<button class="adm-icon-btn cancel" onclick="v40CancelarCliente()" title="Cancelar">'+ICO_X+'</button></div>';
+    var q=np[v40Chave(n)]||0;
+    return '<div class="adm-row"><span class="adm-row-txt">'+escAttr(n)+'</span><span class="v40-qtd">'+q+' peça'+(q===1?'':'s')+'</span>'+
+      (V40_SEM_SQL?'':'<button class="adm-icon-btn edit" onclick="v40EditarCliente('+i+')" title="Renomear">'+ICO_EDIT+'</button>'+
+      '<button class="adm-icon-btn del" onclick="v40ExcluirCliente('+i+')" title="Apagar">'+ICO_X+'</button>')+'</div>';
+  }).join('');
+}
+function v40ValidarNome(v,ignorar){
+  if(!v) return 'Digite o nome do cliente.';
+  if(v.length>20) return 'Nome com até 20 letras — é o que cabe na etiqueta.';
+  if((V40_CLIENTES||[]).some(function(x){ return v40Mesmo(x,v) && !(ignorar && v40Mesmo(x,ignorar)); })) return 'Esse cliente já existe.';
+  return '';
+}
+function v40AddCliente(){
+  var inp=document.getElementById('addCliI'), v=v40Nome(inp.value);
+  if(V40_SEM_SQL){ toast('⚠ Falta rodar o SQL da v40 no Supabase'); return; }
+  var erro=v40ValidarNome(v); if(erro){ toast(erro); return; }
+  try{
+    google.script.run
+      .withSuccessHandler(function(r){ if(r&&r.status==='ok'){ inp.value=''; toast('✔ Cliente adicionado'); v40CarregarClientes(function(){ v40RenderClientes(); }); } else toast('⚠ '+((r&&r.msg)||'Não salvou — tente de novo')); })
+      .withFailureHandler(function(){ toast('⚠ Sem conexão — não salvou'); })
+      .adicionarCliente(v);
+  }catch(e){ toast('⚠ Sem conexão — não salvou'); }
+}
+function v40EditarCliente(i){
+  var ant=document.getElementById('editCliInp'); if(ant) ant.remove();   // começa do nome atual, não do que estava digitado em outro
+  V40_EDIT=v40Ordenados()[i]||''; v40RenderClientes();
+  var f=document.getElementById('editCliInp'); if(f){ f.focus(); f.select(); }
+}
+function v40CancelarCliente(){ V40_EDIT=''; var ant=document.getElementById('editCliInp'); if(ant) ant.remove(); v40RenderClientes(); }
+function v40SalvarCliente(){
+  var antigo=V40_EDIT, inp=document.getElementById('editCliInp'); if(!inp||!antigo) return;
+  var v=v40Nome(inp.value);
+  if(v===antigo){ v40CancelarCliente(); return; }
+  var erro=v40ValidarNome(v,antigo); if(erro){ toast(erro); return; }
+  var q=v40ContarPecas()[v40Chave(antigo)]||0;
+  if(!confirm('Renomear '+antigo+' para '+v+'?\n\nAs '+q+' peça(s) e os pedidos de '+antigo+' passam para '+v+', e a etiqueta passa a sair "CÓDIGO '+v+'".')) return;
+  try{
+    google.script.run
+      .withSuccessHandler(function(r){ if(r&&r.status==='ok'){ V40_EDIT=''; var ant=document.getElementById('editCliInp'); if(ant) ant.remove(); toast('✔ Cliente renomeado'); v40CarregarClientes(function(){ v40RenderClientes(); }); v40CarregarPedidosClientes(); carregarProdutos(); } else toast('⚠ '+((r&&r.msg)||'Não salvou — tente de novo')); })
+      .withFailureHandler(function(){ toast('⚠ Sem conexão — não salvou'); })
+      .renomearCliente(antigo,v);
+  }catch(e){ toast('⚠ Sem conexão — não salvou'); }
+}
+function v40ExcluirCliente(i){
+  var n=v40Ordenados()[i]; if(!n) return;
+  var q=v40ContarPecas()[v40Chave(n)]||0;
+  if(q){ toast('Não dá para apagar '+n+': tem '+q+' peça(s). Troque o cliente delas antes.'); return; }
+  exigirSenhaMaster(function(){
+    if(!confirm('Apagar o cliente '+n+'?')) return;
+    try{
+      google.script.run
+        .withSuccessHandler(function(r){ if(r&&r.status==='ok'){ toast('🗑 Cliente apagado'); v40CarregarClientes(function(){ v40RenderClientes(); }); } else toast('⚠ '+((r&&r.msg)||'Não apagou — tente de novo')); })
+        .withFailureHandler(function(){ toast('⚠ Sem conexão'); })
+        .excluirCliente(n);
+    }catch(e){ toast('⚠ Sem conexão'); }
+  });
+}
+
+// ── cadastro de pedido: cliente obrigatório; Escolher Produtos e Excel só com peças desse cliente ──
+function v40ClientePedidoForm(){ var el=document.getElementById('cadPedCliente'); return el?v40Nome(el.value):''; }
+function v40ExigirClientePedido(){
+  if(v40ClientePedidoForm()) return true;
+  toast('Escolha o cliente do pedido primeiro');
+  var err=document.getElementById('cadPedClienteErr'); if(err){ err.textContent='Escolha o cliente do pedido.'; err.style.display='block'; }
+  return false;
+}
+function v40DoClientePedido(p){ var cli=v40ClientePedidoForm(); if(!cli || !p || !p.cliente) return true; return v40Mesmo(p.cliente,cli); }
+function v40CodDoClientePedido(cod){ var c=produtosClienteCache[cod]; var cli=v40ClientePedidoForm(); if(!cli || !c) return true; return v40Mesmo(c,cli); }
+function v40AnotarOutroCliente(nomeRaw){   // linha do Excel que não casou: a peça existe, mas é de outro cliente?
+  var k=String(nomeRaw).trim().toLowerCase(), outros=[];
+  Object.keys(produtosCache||{}).forEach(function(cod){ if(String(produtosCache[cod]).trim().toLowerCase()===k && produtosClienteCache[cod] && outros.indexOf(produtosClienteCache[cod])<0) outros.push(produtosClienteCache[cod]); });
+  return outros.length?(nomeRaw+' — é do cliente '+outros.join(' / ')):nomeRaw;
+}
+function v40ValidarPedido(){
+  var err=document.getElementById('cadPedClienteErr'), cli=v40ClientePedidoForm(), msg='';
+  if(!cli) msg='Escolha o cliente do pedido.';
+  else{
+    var fora=(cadPedItens||[]).filter(function(it){ var c=produtosClienteCache[it.codigo]; return c && !v40Mesmo(c,cli); });
+    if(fora.length) msg=fora.length+' item(ns) de outro cliente: '+fora.slice(0,5).map(function(it){ return it.nome+' ('+produtosClienteCache[it.codigo]+')'; }).join(', ')+(fora.length>5?'…':'')+' — tire da lista ou troque o cliente.';
+  }
+  if(err){ err.textContent=msg; err.style.display=msg?'block':'none'; }
+  return !msg;
+}
+function v40CadPedClienteMudou(){ v40ValidarPedido(); }
+// adicionar item a um pedido que já existe (Faturamento: lista ou Excel): só peças do cliente desse pedido
+function v40ClienteDoPedidoId(pedidoId){
+  var ped=(typeof pedidosEsperados!=='undefined'?pedidosEsperados:[]).find(function(x){ return String(x.id)===String(pedidoId); });
+  return ped?v40Nome(ped.cliente||V40_PEDCLI[String(ped.pedido)]||''):'';
+}
+function v40DoClienteDoPedidoId(p,pedidoId){ var cli=v40ClienteDoPedidoId(pedidoId); if(!cli || !p || !p.cliente) return true; return v40Mesmo(p.cliente,cli); }
+function v40CodDoClienteDoPedidoId(cod,pedidoId){ var c=produtosClienteCache[cod], cli=v40ClienteDoPedidoId(pedidoId); if(!cli || !c) return true; return v40Mesmo(c,cli); }
+
+// no tablet: o que já se sabe vale sem internet; depois atualiza do servidor (e a cada 5 minutos)
+(function(){
+  var m=v40Ler(V40_K_PROD); if(m && typeof m==='object') produtosClienteCache=m;
+  var l=v40Ler(V40_K_CLI); if(l && l.length) V40_CLIENTES=l.map(v40Nome);
+  if(v40Ler(V40_K_SEMSQL)===true){ V40_SEM_SQL=true; V40_CLIENTES=[V40_SABO]; }
+  var p=v40Ler(V40_K_PED); if(p && typeof p==='object') V40_PEDCLI=p;
+  setTimeout(function(){ v40CarregarClientes(); v40CarregarPedidosClientes(); },1500);
+  setInterval(function(){ if(typeof online==='undefined' || online){ v40CarregarClientes(); v40CarregarPedidosClientes(); } },5*60*1000);
+})();
+
 // Alterna as abas internas do Admin
 function admTab(t){
   if(admConsulta && t!=='hist' && t!=='rel' && t!=='saldo') t='rel'; // consulta: nada de cadastros nem configurações
@@ -10128,7 +10505,8 @@ function admTab(t){
   var panes=document.querySelectorAll('.adm-panel');
   for(var j=0;j<panes.length;j++) panes[j].classList.remove('active');
   var p=document.getElementById('pane-'+t); if(p)p.classList.add('active');
-  if(t==='prod') carregarProdutosAdmin();
+  if(t==='prod'){ carregarProdutosAdmin(); v40AtualizarSelects(); if(V40_CLIENTES===null) v40CarregarClientes(); }
+  if(t==='cli') v40AbrirClientes();   // v40
   if(t==='hist') abrirHistPara(HIST_IDS_ADMIN);
   if(t==='config') renderConfigPanel();
   if(t==='rel') relInicializar();
@@ -10298,7 +10676,7 @@ function renderPedCardsPop(lista){
     var sel=(p.pedido===popPedSel);
     return '<button class="pick-card'+(sel?' sel':'')+'" style="text-align:left;padding:13px 15px;display:flex;flex-direction:column;gap:2px" onclick="pickPedido(\''+String(p.pedido).replace(/'/g,"\\'")+'\')">'+
       '<span style="font-family:var(--f-d);font-size:17px;letter-spacing:.02em">'+escAttr(p.pedido)+'</span>'+
-      '<span style="font-size:10px;color:var(--td);font-weight:400">'+p.itens.length+' produto(s) · '+tot+' un. esperadas</span>'+
+      '<span style="font-size:10px;color:var(--td);font-weight:400">'+(p.cliente?escAttr(v40Nome(p.cliente))+' · ':'')+p.itens.length+' produto(s) · '+tot+' un. esperadas</span>'+
     '</button>';
   }).join('');
 }
@@ -10407,7 +10785,7 @@ function confirmarOperBaia(){
   var temTrabalho=v37TemTrabalho();
   document.getElementById('selOp').value=popOpSel;
   document.getElementById('selBaia').value=popBaiaSel;
-  sess.op=popOpSel; sess.baia=popBaiaSel; sess.ped=popPedSel; sess.tipo=popTipoSel;
+  sess.op=popOpSel; sess.baia=popBaiaSel; sess.ped=popPedSel; sess.tipo=popTipoSel; sess.cliente=v40ClienteParaSessao(popPedSel);   // v40
   sess.ultimaAtividade=Date.now(); sess.diaConfirmado=(typeof v32Hoje==='function')?v32Hoje():'';   // v32
   // v26: sess.data é carimbada em novaSess() (ao carregar a página ou ao finalizar a sessão anterior). Tablet que fica
   // ligado de um dia para o outro sem recarregar registrava a sessão com a data de ONTEM e a hora de HOJE
@@ -12320,9 +12698,9 @@ function carregarProdutosAdmin(){
     google.script.run
       .withSuccessHandler(function(d){
         if(d&&d.status==='ok'){
-          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe)};});
+          produtosAdmin=(d.produtos||[]).map(function(p){return {codigo:String(p.codigo).trim(),nome:p.nome,tipo:p.tipo==='componente'?'componente':'acabado',pecas:v39N(p.pecas_por_bipe),cliente:p.cliente?v40Nome(p.cliente):''};});
           produtosCache={};
-          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos);   // v39
+          produtosAdmin.forEach(function(p){produtosCache[p.codigo]=p.nome;produtosTipoCache[p.codigo]=p.tipo;}); v39AplicarCadastro(d.produtos); v40AplicarCadastro(d.produtos);   // v39/v40
           try{localStorage.setItem(PK,JSON.stringify(produtosCache));}catch{}
           renderProdList();
         }else{
@@ -12347,7 +12725,7 @@ function renderProdList(){
   var lista=(produtosAdmin||[]).filter(function(p){
     var bateBusca=!q||String(p.nome).toLowerCase().indexOf(q)!==-1||String(p.codigo).toLowerCase().indexOf(q)!==-1;
     var bateTipo=!prodFiltroTipo||p.tipo===prodFiltroTipo;
-    return bateBusca&&bateTipo;
+    return bateBusca&&bateTipo&&v40BateCli(p);   // v40
   });
   var el=document.getElementById('prodList');
   var cntEl=document.getElementById('prodCount');
@@ -12365,6 +12743,7 @@ function renderProdList(){
       var codEsc2=p.codigo.replace(/'/g,"\\'");
       return '<div class="prod-item full" style="flex-direction:column;align-items:stretch;gap:8px">'+
         '<input autocomplete="off" class="adm-input" id="editProdNomeInp" value="'+escAttr(p.nome)+'" style="padding:10px 12px" onkeydown="if(event.key===\'Enter\')saveProdEdit(\''+codEsc2+'\')">'+
+        v40CampoEditar(p)+   // v40
         '<div style="display:flex;gap:8px">'+
           '<button type="button" id="editProdTipoBtnAcabado" class="fat-filter'+(editProdTipoSel==='acabado'?' active':'')+'" onclick="setEditProdTipo(\'acabado\')" style="flex:1;padding:9px;font-size:11px">Acabado</button>'+
           '<button type="button" id="editProdTipoBtnComponente" class="fat-filter'+(editProdTipoSel==='componente'?' active':'')+'" onclick="setEditProdTipo(\'componente\')" style="flex:1;padding:9px;font-size:11px">Componente</button>'+
@@ -12381,6 +12760,7 @@ function renderProdList(){
         '<div class="prod-item-row"><span class="prod-item-tag">NOME</span><span class="prod-item-nome">'+escAttr(p.nome)+'</span></div>'+
         '<div class="prod-item-row"><span class="prod-item-tag">EAN</span><span class="prod-item-cod">'+escAttr(p.codigo)+'</span></div>'+
         '<div class="prod-item-row"><span class="prod-item-tag">TIPO</span><span class="prod-item-nome" style="color:'+tipoCor+'">'+tipoLbl+'</span></div>'+
+        v40LinhaCliente(p)+   // v40
         (p.tipo==='componente'&&p.pecas>1?'<div class="prod-item-row"><span class="prod-item-tag">SACO</span><span class="prod-item-nome">'+p.pecas+' peças por bipe</span></div>':'')+   // v39
       '</div>'+
       '<div class="prod-item-acts">'+
@@ -12407,6 +12787,8 @@ function addProd(){
   if(produtosAdmin.some(function(p){return p.codigo===cod;})){errEl.textContent='Já existe uma peça com esse código EAN.';errEl.style.display='block';return;}
   var saco=(addProdTipoSel==='componente')?v39LerSaco('addProdSaco'):1;   // v39
   if(saco===null){errEl.textContent='Peças por saco: número inteiro de 1 a 9999.';errEl.style.display='block';return;}
+  var cli40=v40ClienteEscolhido('addProdCliente');   // v40: cliente obrigatório
+  if(!cli40){errEl.textContent='Escolha o cliente da peça.';errEl.style.display='block';return;}
   try{
     google.script.run
       .withSuccessHandler(function(r){
@@ -12420,7 +12802,7 @@ function addProd(){
         }else{ errEl.textContent='Erro: '+(r&&r.msg?r.msg:'tente de novo'); errEl.style.display='block'; }
       })
       .withFailureHandler(function(e){ errEl.textContent='Sem conexão: '+(e&&e.message?e.message:''); errEl.style.display='block'; })
-      .salvarProduto(cod,nome,addProdTipoSel,saco);
+      .salvarProduto(cod,nome,addProdTipoSel,saco,cli40);
   }catch(e){ errEl.textContent='Sem conexão: '+e.message; errEl.style.display='block'; }
 }
 function delProd(cod){
@@ -12436,6 +12818,7 @@ function editProd(cod){
   editandoCod=cod;
   var p=produtosAdmin.find(function(x){return x.codigo===cod;});
   editProdTipoSel=(p&&p.tipo==='componente')?'componente':'acabado';
+  v40EditCli=(p&&p.cliente)||(V40_SEM_SQL?V40_SABO:'');   // v40 (sem o SQL só existe SABÓ)
   renderProdList();
 }
 function setEditProdTipo(t){
@@ -12449,11 +12832,13 @@ function saveProdEdit(cod){
   if(!novoNome){toast('O nome não pode ficar vazio');return;}
   var saco=(editProdTipoSel==='componente')?v39LerSaco('editProdSacoInp'):1;   // v39
   if(saco===null){toast('Peças por saco: número inteiro de 1 a 9999');return;}
+  var cli40=v40ClienteEscolhido('editProdCliSel')||v40Nome(v40EditCli);   // v40
+  if(!cli40){toast('Escolha o cliente da peça');return;}
   try{
     google.script.run.withSuccessHandler(function(r){
       if(r&&r.status==='ok'){ editandoCod=null; toast('✔ Peça atualizada'); carregarProdutosAdmin(); }
       else{ toast('⚠ '+((r&&r.msg)||'Não salvou — tente de novo')); }
-    }).withFailureHandler(function(){ toast('⚠ Sem conexão'); }).salvarProduto(cod,novoNome,editProdTipoSel,saco);
+    }).withFailureHandler(function(){ toast('⚠ Sem conexão'); }).salvarProduto(cod,novoNome,editProdTipoSel,saco,cli40);
   }catch(e){ toast('⚠ Sem conexão'); }
 }
 
@@ -13518,7 +13903,7 @@ function montarImprimirEtqCliente(caixas,pedido,sessaoId,lote,dataFab,totalCaixa
     // fallback CODE128). Componente troca só essa área — vira um 2º QR com o Código Sabó
     // (nome), já que EAN não tem como carregar um nome, só números.
     var codeBoxHtml=ehComponente
-      ? '<div class="ac-mib ac-mib-comp">CÓDIGO SABÓ / COMPONENTE</div><div class="qr_x2" data-idx="'+idx+'"></div>'
+      ? '<div class="ac-mib ac-mib-comp">CÓDIGO '+v40NomeEtiqueta(pedido)+' / COMPONENTE</div><div class="qr_x2" data-idx="'+idx+'"></div>'
       : '<div class="ac-mib">MADE IN BRAZIL</div><svg class="barcode_x" data-idx="'+idx+'"></svg>';
     // Peso já foi digitado ao fechar a caixa (okPeso) — reaproveita cx.peso em vez de pedir
     // de novo na hora de imprimir a etiqueta.
@@ -13526,7 +13911,7 @@ function montarImprimirEtqCliente(caixas,pedido,sessaoId,lote,dataFab,totalCaixa
     return {ean:primeiroCod,qrGS1:qrGS1,qrNome:String(primeiroNome==null?'':primeiroNome).trim(),ehComponente:ehComponente,html:'<div class="label-ac">'+
       '<div class="ac-row1">'+
         '<div class="ac-col-l">'+
-          '<div class="ac-k">CÓDIGO SABÓ'+(ehComponente?' / COMPONENTE':'')+'</div><div class="ac-v">'+escAttr(primeiroNome||'—')+'</div>'+
+          '<div class="ac-k">CÓDIGO '+v40NomeEtiqueta(pedido)+(ehComponente?' / COMPONENTE':'')+'</div><div class="ac-v">'+escAttr(primeiroNome||'—')+'</div>'+
           '<div class="ac-k" style="margin-top:6px">QUANTIDADE</div><div class="ac-v">'+(cx.totalUnid||0)+'</div>'+
         '</div>'+
         '<div class="ac-col-r">'+codeBoxHtml+'</div>'+
@@ -13899,7 +14284,7 @@ function v32TrocarSessao(){
   }catch(e){ addFila(payload); }
   // 2) abre a de hoje com o lote novo, mesmo operador/baia/pedido/tipo
   var nova=novaSess();
-  nova.op=velha.op; nova.baia=velha.baia; nova.ped=velha.ped; nova.tipo=velha.tipo;
+  nova.op=velha.op; nova.baia=velha.baia; nova.ped=velha.ped; nova.tipo=velha.tipo; nova.cliente=velha.cliente;   // v40
   nova.lote=v37LoteDoDia(new Date());   // v37: lote do dia de hoje (mesmo se a troca terminou depois da meia-noite)
   nova.data=new Date().toLocaleDateString('pt-BR'); nova.diaConfirmado=v32Hoje(); nova.ultimaAtividade=Date.now();
   nova.pedidoProgresso=null;   // a busca abaixo traz o saldo já contando as caixas da sessão de ontem
@@ -14276,7 +14661,7 @@ function v34SincLote(loteSrv){
    aberta, nada sendo gravado e 45 s sem toque nem bipe. A sessão, as caixas e a fila ficam no tablet (localStorage),
    então recarregar não perde nada. Em Faturamento/Admin/Pedidos só aparece o aviso com o botão "Atualizar agora".
    O build troca a versão aqui e no <meta> do topo — os dois têm de ser iguais. */
-var APP_VERSAO='v39';
+var APP_VERSAO='v40';
 var UPD={alvo:null, assinatura:null, ultimaChecagem:0, ultimoGet:0, ultimoToque:Date.now(), timer:null, aplicando:false};
 var UPD_INTERVALO_MS=5*60*1000, UPD_PARADO_MS=45*1000, UPD_GET_MS=30*60*1000, UPD_K='emb_upd1';
 
